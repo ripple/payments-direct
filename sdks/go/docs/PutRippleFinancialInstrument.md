@@ -20,7 +20,6 @@ Name | Type | Description | Notes
 **TronWallet** | Pointer to [**TronWallet**](TronWallet.md) |  | [optional] 
 **SolWallet** | Pointer to [**SolWallet**](SolWallet.md) |  | [optional] 
 **BrPix** | Pointer to [**BrPix**](BrPix.md) |  | [optional] 
-**CoPse** | Pointer to [**CoPse**](CoPse.md) |  | [optional] 
 **BrTed** | Pointer to [**BrTed**](BrTed.md) |  | [optional] 
 **CaEft** | Pointer to [**CaEft**](CaEft.md) |  | [optional] 
 **IdBifast** | Pointer to [**IdBifast**](IdBifast.md) |  | [optional] 
@@ -28,9 +27,13 @@ Name | Type | Description | Notes
 **InNeft** | Pointer to [**InNeft**](InNeft.md) |  | [optional] 
 **PeLbtr** | Pointer to [**PeLbtr**](PeLbtr.md) |  | [optional] 
 **AuNpp** | Pointer to [**AuNpp**](AuNpp.md) |  | [optional] 
-**JpZengin** | Pointer to [**JpZengin**](JpZengin.md) |  | [optional] 
+**SgGiro** | Pointer to [**SgGiro**](SgGiro.md) |  | [optional] 
+**SgMeps** | Pointer to [**SgMeps**](SgMeps.md) |  | [optional] 
 **CnCfxps** | Pointer to [**CnCfxps**](CnCfxps.md) |  | [optional] 
+**CnBankPayout** | Pointer to [**CnBankPayout**](CnBankPayout.md) |  | [optional] 
 **ClTef** | Pointer to [**ClTef**](ClTef.md) |  | [optional] 
+**VnBankPayout** | Pointer to [**VnBankPayout**](VnBankPayout.md) |  | [optional] 
+**PhNrps** | Pointer to [**PhNrps**](PhNrps.md) |  | [optional] 
 **AeIpi** | Pointer to [**AeIpi**](AeIpi.md) |  | [optional] 
 **ThPromptpay** | Pointer to [**ThPromptpay**](ThPromptpay.md) |  | [optional] 
 **ArInterbanking** | Pointer to [**ArInterbanking**](ArInterbanking.md) |  | [optional] 
@@ -454,31 +457,6 @@ SetBrPix sets BrPix field to given value.
 
 HasBrPix returns a boolean if a field has been set.
 
-### GetCoPse
-
-`func (o *PutRippleFinancialInstrument) GetCoPse() CoPse`
-
-GetCoPse returns the CoPse field if non-nil, zero value otherwise.
-
-### GetCoPseOk
-
-`func (o *PutRippleFinancialInstrument) GetCoPseOk() (*CoPse, bool)`
-
-GetCoPseOk returns a tuple with the CoPse field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetCoPse
-
-`func (o *PutRippleFinancialInstrument) SetCoPse(v CoPse)`
-
-SetCoPse sets CoPse field to given value.
-
-### HasCoPse
-
-`func (o *PutRippleFinancialInstrument) HasCoPse() bool`
-
-HasCoPse returns a boolean if a field has been set.
-
 ### GetBrTed
 
 `func (o *PutRippleFinancialInstrument) GetBrTed() BrTed`
@@ -654,30 +632,55 @@ SetAuNpp sets AuNpp field to given value.
 
 HasAuNpp returns a boolean if a field has been set.
 
-### GetJpZengin
+### GetSgGiro
 
-`func (o *PutRippleFinancialInstrument) GetJpZengin() JpZengin`
+`func (o *PutRippleFinancialInstrument) GetSgGiro() SgGiro`
 
-GetJpZengin returns the JpZengin field if non-nil, zero value otherwise.
+GetSgGiro returns the SgGiro field if non-nil, zero value otherwise.
 
-### GetJpZenginOk
+### GetSgGiroOk
 
-`func (o *PutRippleFinancialInstrument) GetJpZenginOk() (*JpZengin, bool)`
+`func (o *PutRippleFinancialInstrument) GetSgGiroOk() (*SgGiro, bool)`
 
-GetJpZenginOk returns a tuple with the JpZengin field if it's non-nil, zero value otherwise
+GetSgGiroOk returns a tuple with the SgGiro field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetJpZengin
+### SetSgGiro
 
-`func (o *PutRippleFinancialInstrument) SetJpZengin(v JpZengin)`
+`func (o *PutRippleFinancialInstrument) SetSgGiro(v SgGiro)`
 
-SetJpZengin sets JpZengin field to given value.
+SetSgGiro sets SgGiro field to given value.
 
-### HasJpZengin
+### HasSgGiro
 
-`func (o *PutRippleFinancialInstrument) HasJpZengin() bool`
+`func (o *PutRippleFinancialInstrument) HasSgGiro() bool`
 
-HasJpZengin returns a boolean if a field has been set.
+HasSgGiro returns a boolean if a field has been set.
+
+### GetSgMeps
+
+`func (o *PutRippleFinancialInstrument) GetSgMeps() SgMeps`
+
+GetSgMeps returns the SgMeps field if non-nil, zero value otherwise.
+
+### GetSgMepsOk
+
+`func (o *PutRippleFinancialInstrument) GetSgMepsOk() (*SgMeps, bool)`
+
+GetSgMepsOk returns a tuple with the SgMeps field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSgMeps
+
+`func (o *PutRippleFinancialInstrument) SetSgMeps(v SgMeps)`
+
+SetSgMeps sets SgMeps field to given value.
+
+### HasSgMeps
+
+`func (o *PutRippleFinancialInstrument) HasSgMeps() bool`
+
+HasSgMeps returns a boolean if a field has been set.
 
 ### GetCnCfxps
 
@@ -704,6 +707,31 @@ SetCnCfxps sets CnCfxps field to given value.
 
 HasCnCfxps returns a boolean if a field has been set.
 
+### GetCnBankPayout
+
+`func (o *PutRippleFinancialInstrument) GetCnBankPayout() CnBankPayout`
+
+GetCnBankPayout returns the CnBankPayout field if non-nil, zero value otherwise.
+
+### GetCnBankPayoutOk
+
+`func (o *PutRippleFinancialInstrument) GetCnBankPayoutOk() (*CnBankPayout, bool)`
+
+GetCnBankPayoutOk returns a tuple with the CnBankPayout field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCnBankPayout
+
+`func (o *PutRippleFinancialInstrument) SetCnBankPayout(v CnBankPayout)`
+
+SetCnBankPayout sets CnBankPayout field to given value.
+
+### HasCnBankPayout
+
+`func (o *PutRippleFinancialInstrument) HasCnBankPayout() bool`
+
+HasCnBankPayout returns a boolean if a field has been set.
+
 ### GetClTef
 
 `func (o *PutRippleFinancialInstrument) GetClTef() ClTef`
@@ -728,6 +756,56 @@ SetClTef sets ClTef field to given value.
 `func (o *PutRippleFinancialInstrument) HasClTef() bool`
 
 HasClTef returns a boolean if a field has been set.
+
+### GetVnBankPayout
+
+`func (o *PutRippleFinancialInstrument) GetVnBankPayout() VnBankPayout`
+
+GetVnBankPayout returns the VnBankPayout field if non-nil, zero value otherwise.
+
+### GetVnBankPayoutOk
+
+`func (o *PutRippleFinancialInstrument) GetVnBankPayoutOk() (*VnBankPayout, bool)`
+
+GetVnBankPayoutOk returns a tuple with the VnBankPayout field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetVnBankPayout
+
+`func (o *PutRippleFinancialInstrument) SetVnBankPayout(v VnBankPayout)`
+
+SetVnBankPayout sets VnBankPayout field to given value.
+
+### HasVnBankPayout
+
+`func (o *PutRippleFinancialInstrument) HasVnBankPayout() bool`
+
+HasVnBankPayout returns a boolean if a field has been set.
+
+### GetPhNrps
+
+`func (o *PutRippleFinancialInstrument) GetPhNrps() PhNrps`
+
+GetPhNrps returns the PhNrps field if non-nil, zero value otherwise.
+
+### GetPhNrpsOk
+
+`func (o *PutRippleFinancialInstrument) GetPhNrpsOk() (*PhNrps, bool)`
+
+GetPhNrpsOk returns a tuple with the PhNrps field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPhNrps
+
+`func (o *PutRippleFinancialInstrument) SetPhNrps(v PhNrps)`
+
+SetPhNrps sets PhNrps field to given value.
+
+### HasPhNrps
+
+`func (o *PutRippleFinancialInstrument) HasPhNrps() bool`
+
+HasPhNrps returns a boolean if a field has been set.
 
 ### GetAeIpi
 

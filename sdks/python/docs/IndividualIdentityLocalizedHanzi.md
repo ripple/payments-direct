@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **first_name** | **str** | Individual given name in Chinese Hanzi characters. | [optional] 
 **last_name** | **str** | Individual family name in Chinese Hanzi characters. | [optional] 
-**business_name** | **str** | Business name associated with the individual in Chinese Hanzi characters, for trade payments.  | [optional] 
+**business_name** | **str** | Business name associated with the individual in Chinese Hanzi characters, for trade payments.  Not enforced when you create or update the identity. It is required at payment time for CNY payments to China when the purpose code is &#x60;GDDS&#x60; or &#x60;SCVE&#x60;. See the corridor&#39;s Integration resources page.  | [optional] 
 
 ## Example
 

@@ -23,7 +23,6 @@ This object contains the details of the updated financial instrument.
 |**tronWallet** | [**TronWalletDTO**](TronWalletDTO.md) |  |  [optional] |
 |**solWallet** | [**SolWalletDTO**](SolWalletDTO.md) |  |  [optional] |
 |**brPix** | [**BrPixDTO**](BrPixDTO.md) |  |  [optional] |
-|**coPse** | [**CoPseDTO**](CoPseDTO.md) |  |  [optional] |
 |**brTed** | [**BrTedDTO**](BrTedDTO.md) |  |  [optional] |
 |**caEft** | [**CaEftDTO**](CaEftDTO.md) |  |  [optional] |
 |**idBifast** | [**IdBifastDTO**](IdBifastDTO.md) |  |  [optional] |
@@ -31,9 +30,13 @@ This object contains the details of the updated financial instrument.
 |**inNeft** | [**InNeftDTO**](InNeftDTO.md) |  |  [optional] |
 |**peLbtr** | [**PeLbtrDTO**](PeLbtrDTO.md) |  |  [optional] |
 |**auNpp** | [**AuNppDTO**](AuNppDTO.md) |  |  [optional] |
-|**jpZengin** | [**JpZenginDTO**](JpZenginDTO.md) |  |  [optional] |
+|**sgGiro** | [**SgGiroDTO**](SgGiroDTO.md) |  |  [optional] |
+|**sgMeps** | [**SgMepsDTO**](SgMepsDTO.md) |  |  [optional] |
 |**cnCfxps** | [**CnCfxpsDTO**](CnCfxpsDTO.md) |  |  [optional] |
+|**cnBankPayout** | [**CnBankPayoutDTO**](CnBankPayoutDTO.md) |  |  [optional] |
 |**clTef** | [**ClTefDTO**](ClTefDTO.md) |  |  [optional] |
+|**vnBankPayout** | [**VnBankPayoutDTO**](VnBankPayoutDTO.md) |  |  [optional] |
+|**phNrps** | [**PhNrpsDTO**](PhNrpsDTO.md) |  |  [optional] |
 |**aeIpi** | [**AeIpiDTO**](AeIpiDTO.md) |  |  [optional] |
 |**thPromptpay** | [**ThPromptpayDTO**](ThPromptpayDTO.md) |  |  [optional] |
 |**arInterbanking** | [**ArInterbankingDTO**](ArInterbankingDTO.md) |  |  [optional] |
