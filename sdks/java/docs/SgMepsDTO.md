@@ -1,0 +1,18 @@
+
+
+# SgMepsDTO
+
+Rails: RTGS (Real-Time Gross Settlement via MEPS+)  Rail Definitions:  RTGS (MEPS+): - Availability: Business days and banking hours only - Limit: SGD 999,999,999.99 per transaction (minimum SGD 0.01) - Settlement: Real-time - Cut-off time: 16:30 SGT - Banking holidays: Singapore banking holidays apply  Routing Evaluation Order: Not applicable 
+
+## Properties
+
+| Name | Type | Description | Notes |
+|------------ | ------------- | ------------- | -------------|
+|**bankName** | **String** | The name of the identity&#39;s bank |  |
+|**bankBranchCity** | **String** | The city of the identity&#39;s bank branch. Optional on every bank payout corridor and not enforced by the API. If your organization works with Ripple&#39;s Australian entity, supply it on every financial instrument you create, whatever the destination corridor. Omitting it does not return an error. However, a value that does not match the permitted characters, or exceeds 50 characters, fails financial instrument create and update with 400 Bad Request (USR_109). An update replaces the stored financial instrument, so include this field in every update, not only at creation.  |  [optional] |
+|**swiftCode** | **String** | SWIFT/BIC code of the identity&#39;s bank. See the Bank Codes resource in Ripple Docs for the authoritative list of supported values. |  |
+|**accountNumber** | **String** | The identity&#39;s bank account number |  |
+|**accountHolderName** | **String** | Name of the account holder |  |
+
+
+

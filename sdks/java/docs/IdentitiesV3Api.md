@@ -239,9 +239,9 @@ null (empty response body)
 |-------------|-------------|------------------|
 | **204** | Financial Instrument deactivated. |  -  |
 | **400** | Invalid request. |  -  |
-| **404** | Financial Instrument not found for the identity. |  -  |
+| **404** | Financial Instrument not found for the identity, or already deactivated. |  -  |
 | **405** | Method not allowed. |  -  |
-| **409** | Conflicting resource state. Identity/Financial Instrument already deactivated or cannot be deactivated. |  -  |
+| **409** | Conflicting resource state. The financial instrument&#39;s identity is deactivated. |  -  |
 | **500** | Internal processing error. |  -  |
 
 
@@ -251,7 +251,7 @@ null (empty response body)
 
 Deactivate an identity
 
-Deactivate an identity and its financial instruments.  Deactivation is permanent and prevents further use in payments.  Historical versions remain available for audit. 
+Deactivate an identity.  Deactivation is permanent and prevents further use in payments. The identity&#39;s financial instrument remains readable, but you can no longer update or deactivate it, or add a new one.  Historical versions remain available for audit. 
 
 ### Example
 
@@ -715,7 +715,7 @@ public class Example {
 
 Update a financial instrument
 
-Update editable fields of a financial instrument including rail-specific details and labels.  The financialInstrumentType is immutable after creation. 
+Update editable fields of a financial instrument including rail-specific details and labels.  The request replaces the label and the rail-specific details, so include the rail-specific object with all of its required fields in every request, and include &#x60;label&#x60; to keep it.  The financialInstrumentType and currency are immutable after creation. 
 
 ### Example
 
@@ -794,7 +794,7 @@ public class Example {
 
 Update an identity
 
-Update all fields of an existing identity. Supports updates to PII fields and metadata.  Each successful PUT creates a new version and preserves prior versions for audit. 
+Update all fields of an existing identity. Supports updates to PII fields and metadata.  The request body replaces the identity&#39;s metadata and PII, so send every field the identity should keep. Optional fields you omit are removed from the new version. The &#x60;individual&#x60; or &#x60;business&#x60; object is required, and so is &#x60;internalId&#x60; for an ORIGINATOR.  For a BENEFICIARY, &#x60;internalId&#x60; is optional and provides idempotency. If the identity has one, include it in every update. A PUT without it removes the &#x60;internalId&#x60;, and another identity can then use the same value.  Each successful PUT creates a new version and preserves prior versions for audit. 
 
 ### Example
 
@@ -861,6 +861,6 @@ public class Example {
 | **200** | Identity updated. Latest version returned. |  -  |
 | **400** | Invalid request. |  -  |
 | **404** | Identity not found. |  -  |
-| **409** | Conflict - The provided internalId already exists on a different identity. |  -  |
+| **409** | Conflict - The provided internalId already exists on a different identity, or the identity is already deactivated. |  -  |
 | **500** | Internal processing error. |  -  |
 

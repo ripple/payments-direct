@@ -2,7 +2,7 @@
 
 Payments Direct API
 
-- API version: 2026.04
+- API version: 2026.03
 
 - Generator version: 7.13.0
 
@@ -81,7 +81,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>com.ripple.payments</groupId>
   <artifactId>payments-direct-client</artifactId>
-  <version>2026.04</version>
+  <version>2026.03</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -91,7 +91,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "com.ripple.payments:payments-direct-client:2026.04"
+compile "com.ripple.payments:payments-direct-client:2026.03"
 ```
 
 ### Others
@@ -104,7 +104,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/payments-direct-client-2026.04.jar`
+- `target/payments-direct-client-2026.03.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -173,9 +173,9 @@ Class | Method | HTTP request | Description
 *PaymentsV2Api* | [**getPaymentStateTransitionsByIdV2**](docs/PaymentsV2Api.md#getPaymentStateTransitionsByIdV2) | **GET** /v3/payments/{paymentId}/states | Get state transitions by payment ID
 *PaymentsV2Api* | [**searchPaymentsV2**](docs/PaymentsV2Api.md#searchPaymentsV2) | **POST** /v3/payments/filter | Search payments
 *PaymentsV2Api* | [**updatePaymentLabelsV2**](docs/PaymentsV2Api.md#updatePaymentLabelsV2) | **PATCH** /v3/payments/{paymentId}/labels | Update payment labels
-*QuoteApi* | [**createQuoteCollectionV2**](docs/QuoteApi.md#createQuoteCollectionV2) | **POST** /v3/quotes/quote-collection | Create quote collection
-*QuoteApi* | [**getQuoteCollectionV2**](docs/QuoteApi.md#getQuoteCollectionV2) | **GET** /v3/quotes/quote-collection/{quote-collection-id} | Get quote collection
-*QuoteApi* | [**getQuoteV2**](docs/QuoteApi.md#getQuoteV2) | **GET** /v3/quotes/{quote-id} | Get a quote
+*QuoteApi* | [**createQuoteCollection**](docs/QuoteApi.md#createQuoteCollection) | **POST** /v2/quotes/quote-collection | Create quote collection
+*QuoteApi* | [**getQuote**](docs/QuoteApi.md#getQuote) | **GET** /v2/quotes/{quote-id} | Get quote
+*QuoteApi* | [**getQuoteCollection**](docs/QuoteApi.md#getQuoteCollection) | **GET** /v2/quotes/quote-collection/{quote-collection-id} | Get quote collection
 
 
 ## Documentation for Models
@@ -195,8 +195,8 @@ Class | Method | HTTP request | Description
  - [BusinessIdentityRegistrationInnerDTO](docs/BusinessIdentityRegistrationInnerDTO.md)
  - [CaEftDTO](docs/CaEftDTO.md)
  - [ClTefDTO](docs/ClTefDTO.md)
+ - [CnBankPayoutDTO](docs/CnBankPayoutDTO.md)
  - [CnCfxpsDTO](docs/CnCfxpsDTO.md)
- - [CoPseDTO](docs/CoPseDTO.md)
  - [CreateFinancialInstrumentResponseDTO](docs/CreateFinancialInstrumentResponseDTO.md)
  - [CreateIdentityRequestV3DTO](docs/CreateIdentityRequestV3DTO.md)
  - [CreateIdentityResponseV3DTO](docs/CreateIdentityResponseV3DTO.md)
@@ -206,7 +206,6 @@ Class | Method | HTTP request | Description
  - [EthWalletDTO](docs/EthWalletDTO.md)
  - [EuSepaDTO](docs/EuSepaDTO.md)
  - [FeeSummaryDTO](docs/FeeSummaryDTO.md)
- - [FeeSummaryV2DTO](docs/FeeSummaryV2DTO.md)
  - [FinancialInstrumentMetadataDTO](docs/FinancialInstrumentMetadataDTO.md)
  - [GbFpsDTO](docs/GbFpsDTO.md)
  - [GetBalances200ResponseBalancesInnerDTO](docs/GetBalances200ResponseBalancesInnerDTO.md)
@@ -226,7 +225,6 @@ Class | Method | HTTP request | Description
  - [IndividualIdentityIdentityDocumentsInnerDTO](docs/IndividualIdentityIdentityDocumentsInnerDTO.md)
  - [IndividualIdentityLocalizedDTO](docs/IndividualIdentityLocalizedDTO.md)
  - [IndividualIdentityLocalizedHanziDTO](docs/IndividualIdentityLocalizedHanziDTO.md)
- - [JpZenginDTO](docs/JpZenginDTO.md)
  - [KrKftcDTO](docs/KrKftcDTO.md)
  - [ListFinancialInstrumentsResponseDTO](docs/ListFinancialInstrumentsResponseDTO.md)
  - [ListIdentitiesResponseV3DTO](docs/ListIdentitiesResponseV3DTO.md)
@@ -244,21 +242,24 @@ Class | Method | HTTP request | Description
  - [PaymentsResponseV2DTO](docs/PaymentsResponseV2DTO.md)
  - [PayoutExecutionDetailsDTO](docs/PayoutExecutionDetailsDTO.md)
  - [PeLbtrDTO](docs/PeLbtrDTO.md)
+ - [PhNrpsDTO](docs/PhNrpsDTO.md)
  - [PutIdentityRequestV3DTO](docs/PutIdentityRequestV3DTO.md)
  - [PutRippleFinancialInstrumentDTO](docs/PutRippleFinancialInstrumentDTO.md)
  - [PutRippleIdentityDTO](docs/PutRippleIdentityDTO.md)
  - [QuoteAmountTypeDTO](docs/QuoteAmountTypeDTO.md)
- - [QuoteCollectionRequestV2DTO](docs/QuoteCollectionRequestV2DTO.md)
- - [QuoteCollectionV2DTO](docs/QuoteCollectionV2DTO.md)
+ - [QuoteCollectionDTO](docs/QuoteCollectionDTO.md)
+ - [QuoteCollectionRequestDTO](docs/QuoteCollectionRequestDTO.md)
+ - [QuoteDTO](docs/QuoteDTO.md)
  - [QuoteErrorDTO](docs/QuoteErrorDTO.md)
  - [QuoteErrorResponseDTO](docs/QuoteErrorResponseDTO.md)
  - [QuoteStatusDTO](docs/QuoteStatusDTO.md)
- - [QuoteV2DTO](docs/QuoteV2DTO.md)
  - [RippleFinancialInstrumentDTO](docs/RippleFinancialInstrumentDTO.md)
  - [RippleFinancialInstrumentEntryDTO](docs/RippleFinancialInstrumentEntryDTO.md)
  - [RippleIdentityDTO](docs/RippleIdentityDTO.md)
  - [RwBankPayoutDTO](docs/RwBankPayoutDTO.md)
  - [SearchPaymentsRequestV2DTO](docs/SearchPaymentsRequestV2DTO.md)
+ - [SgGiroDTO](docs/SgGiroDTO.md)
+ - [SgMepsDTO](docs/SgMepsDTO.md)
  - [SolWalletDTO](docs/SolWalletDTO.md)
  - [SortV2DTO](docs/SortV2DTO.md)
  - [StateTransitionV2DTO](docs/StateTransitionV2DTO.md)
@@ -267,7 +268,6 @@ Class | Method | HTTP request | Description
  - [TaxSummaryDTO](docs/TaxSummaryDTO.md)
  - [ThPromptpayDTO](docs/ThPromptpayDTO.md)
  - [TotalFeeBreakdownDTO](docs/TotalFeeBreakdownDTO.md)
- - [TotalFeeBreakdownV2DTO](docs/TotalFeeBreakdownV2DTO.md)
  - [TrackingReferenceDTO](docs/TrackingReferenceDTO.md)
  - [TransactionDetailsV2DTO](docs/TransactionDetailsV2DTO.md)
  - [TronWalletDTO](docs/TronWalletDTO.md)
@@ -278,6 +278,7 @@ Class | Method | HTTP request | Description
  - [UsAchDTO](docs/UsAchDTO.md)
  - [UsFedwireDTO](docs/UsFedwireDTO.md)
  - [ValidateTokenResponseDTO](docs/ValidateTokenResponseDTO.md)
+ - [VnBankPayoutDTO](docs/VnBankPayoutDTO.md)
  - [ZaBankPayoutDTO](docs/ZaBankPayoutDTO.md)
  - [ZmBankPayoutDTO](docs/ZmBankPayoutDTO.md)
 

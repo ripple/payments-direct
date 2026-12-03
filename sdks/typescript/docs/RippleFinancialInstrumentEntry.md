@@ -20,7 +20,6 @@ Name | Type | Description | Notes
 **tronWallet** | [**TronWallet**](TronWallet.md) |  | [optional] [default to undefined]
 **solWallet** | [**SolWallet**](SolWallet.md) |  | [optional] [default to undefined]
 **brPix** | [**BrPix**](BrPix.md) |  | [optional] [default to undefined]
-**coPse** | [**CoPse**](CoPse.md) |  | [optional] [default to undefined]
 **brTed** | [**BrTed**](BrTed.md) |  | [optional] [default to undefined]
 **caEft** | [**CaEft**](CaEft.md) |  | [optional] [default to undefined]
 **idBifast** | [**IdBifast**](IdBifast.md) |  | [optional] [default to undefined]
@@ -28,9 +27,13 @@ Name | Type | Description | Notes
 **inNeft** | [**InNeft**](InNeft.md) |  | [optional] [default to undefined]
 **peLbtr** | [**PeLbtr**](PeLbtr.md) |  | [optional] [default to undefined]
 **auNpp** | [**AuNpp**](AuNpp.md) |  | [optional] [default to undefined]
-**jpZengin** | [**JpZengin**](JpZengin.md) |  | [optional] [default to undefined]
+**sgGiro** | [**SgGiro**](SgGiro.md) |  | [optional] [default to undefined]
+**sgMeps** | [**SgMeps**](SgMeps.md) |  | [optional] [default to undefined]
 **cnCfxps** | [**CnCfxps**](CnCfxps.md) |  | [optional] [default to undefined]
+**cnBankPayout** | [**CnBankPayout**](CnBankPayout.md) |  | [optional] [default to undefined]
 **clTef** | [**ClTef**](ClTef.md) |  | [optional] [default to undefined]
+**vnBankPayout** | [**VnBankPayout**](VnBankPayout.md) |  | [optional] [default to undefined]
+**phNrps** | [**PhNrps**](PhNrps.md) |  | [optional] [default to undefined]
 **aeIpi** | [**AeIpi**](AeIpi.md) |  | [optional] [default to undefined]
 **thPromptpay** | [**ThPromptpay**](ThPromptpay.md) |  | [optional] [default to undefined]
 **arInterbanking** | [**ArInterbanking**](ArInterbanking.md) |  | [optional] [default to undefined]
@@ -63,7 +66,6 @@ const instance: RippleFinancialInstrumentEntry = {
     tronWallet,
     solWallet,
     brPix,
-    coPse,
     brTed,
     caEft,
     idBifast,
@@ -71,9 +73,13 @@ const instance: RippleFinancialInstrumentEntry = {
     inNeft,
     peLbtr,
     auNpp,
-    jpZengin,
+    sgGiro,
+    sgMeps,
     cnCfxps,
+    cnBankPayout,
     clTef,
+    vnBankPayout,
+    phNrps,
     aeIpi,
     thPromptpay,
     arInterbanking,

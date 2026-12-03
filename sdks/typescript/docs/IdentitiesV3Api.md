@@ -181,9 +181,9 @@ void (empty response body)
 |-------------|-------------|------------------|
 |**204** | Financial Instrument deactivated. |  -  |
 |**400** | Invalid request. |  -  |
-|**404** | Financial Instrument not found for the identity. |  -  |
+|**404** | Financial Instrument not found for the identity, or already deactivated. |  -  |
 |**405** | Method not allowed. |  -  |
-|**409** | Conflicting resource state. Identity/Financial Instrument already deactivated or cannot be deactivated. |  -  |
+|**409** | Conflicting resource state. The financial instrument\&#39;s identity is deactivated. |  -  |
 |**500** | Internal processing error. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -191,7 +191,7 @@ void (empty response body)
 # **deactivateIdentityV3**
 > deactivateIdentityV3()
 
-Deactivate an identity and its financial instruments.  Deactivation is permanent and prevents further use in payments.  Historical versions remain available for audit. 
+Deactivate an identity.  Deactivation is permanent and prevents further use in payments. The identity\'s financial instrument remains readable, but you can no longer update or deactivate it, or add a new one.  Historical versions remain available for audit. 
 
 ### Example
 
@@ -546,7 +546,7 @@ const { status, data } = await apiInstance.getIdentityByInternalId(
 # **putFinancialInstrument**
 > UpdateFinancialInstrumentResponse putFinancialInstrument(putRippleFinancialInstrument)
 
-Update editable fields of a financial instrument including rail-specific details and labels.  The financialInstrumentType is immutable after creation. 
+Update editable fields of a financial instrument including rail-specific details and labels.  The request replaces the label and the rail-specific details, so include the rail-specific object with all of its required fields in every request, and include `label` to keep it.  The financialInstrumentType and currency are immutable after creation. 
 
 ### Example
 
@@ -608,7 +608,7 @@ const { status, data } = await apiInstance.putFinancialInstrument(
 # **putIdentity**
 > GetIdentityResponseV3 putIdentity(putIdentityRequestV3)
 
-Update all fields of an existing identity. Supports updates to PII fields and metadata.  Each successful PUT creates a new version and preserves prior versions for audit. 
+Update all fields of an existing identity. Supports updates to PII fields and metadata.  The request body replaces the identity\'s metadata and PII, so send every field the identity should keep. Optional fields you omit are removed from the new version. The `individual` or `business` object is required, and so is `internalId` for an ORIGINATOR.  For a BENEFICIARY, `internalId` is optional and provides idempotency. If the identity has one, include it in every update. A PUT without it removes the `internalId`, and another identity can then use the same value.  Each successful PUT creates a new version and preserves prior versions for audit. 
 
 ### Example
 
@@ -659,7 +659,7 @@ const { status, data } = await apiInstance.putIdentity(
 |**200** | Identity updated. Latest version returned. |  -  |
 |**400** | Invalid request. |  -  |
 |**404** | Identity not found. |  -  |
-|**409** | Conflict - The provided internalId already exists on a different identity. |  -  |
+|**409** | Conflict - The provided internalId already exists on a different identity, or the identity is already deactivated. |  -  |
 |**500** | Internal processing error. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

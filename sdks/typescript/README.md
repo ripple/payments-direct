@@ -1,4 +1,4 @@
-## @ripple/payments-direct-client@2026.04
+## @ripple/payments-direct-client@2026.03
 
 This generator creates TypeScript/JavaScript client that utilizes [axios](https://github.com/axios/axios). The generated Node module can be used in the following environments:
 
@@ -36,7 +36,7 @@ navigate to the folder of your consuming project and run one of the following co
 _published:_
 
 ```
-npm install @ripple/payments-direct-client@2026.04 --save
+npm install @ripple/payments-direct-client@2026.03 --save
 ```
 
 _unPublished (not recommended):_
@@ -71,9 +71,9 @@ Class | Method | HTTP request | Description
 *PaymentsV2Api* | [**getPaymentStateTransitionsByIdV2**](docs/PaymentsV2Api.md#getpaymentstatetransitionsbyidv2) | **GET** /v3/payments/{paymentId}/states | Get state transitions by payment ID
 *PaymentsV2Api* | [**searchPaymentsV2**](docs/PaymentsV2Api.md#searchpaymentsv2) | **POST** /v3/payments/filter | Search payments
 *PaymentsV2Api* | [**updatePaymentLabelsV2**](docs/PaymentsV2Api.md#updatepaymentlabelsv2) | **PATCH** /v3/payments/{paymentId}/labels | Update payment labels
-*QuoteApi* | [**createQuoteCollectionV2**](docs/QuoteApi.md#createquotecollectionv2) | **POST** /v3/quotes/quote-collection | Create quote collection
-*QuoteApi* | [**getQuoteCollectionV2**](docs/QuoteApi.md#getquotecollectionv2) | **GET** /v3/quotes/quote-collection/{quote-collection-id} | Get quote collection
-*QuoteApi* | [**getQuoteV2**](docs/QuoteApi.md#getquotev2) | **GET** /v3/quotes/{quote-id} | Get a quote
+*QuoteApi* | [**createQuoteCollection**](docs/QuoteApi.md#createquotecollection) | **POST** /v2/quotes/quote-collection | Create quote collection
+*QuoteApi* | [**getQuote**](docs/QuoteApi.md#getquote) | **GET** /v2/quotes/{quote-id} | Get quote
+*QuoteApi* | [**getQuoteCollection**](docs/QuoteApi.md#getquotecollection) | **GET** /v2/quotes/quote-collection/{quote-collection-id} | Get quote collection
 
 
 ### Documentation For Models
@@ -93,8 +93,8 @@ Class | Method | HTTP request | Description
  - [BusinessIdentityRegistrationInner](docs/BusinessIdentityRegistrationInner.md)
  - [CaEft](docs/CaEft.md)
  - [ClTef](docs/ClTef.md)
+ - [CnBankPayout](docs/CnBankPayout.md)
  - [CnCfxps](docs/CnCfxps.md)
- - [CoPse](docs/CoPse.md)
  - [CreateFinancialInstrumentResponse](docs/CreateFinancialInstrumentResponse.md)
  - [CreateIdentityRequestV3](docs/CreateIdentityRequestV3.md)
  - [CreateIdentityResponseV3](docs/CreateIdentityResponseV3.md)
@@ -103,7 +103,6 @@ Class | Method | HTTP request | Description
  - [EthWallet](docs/EthWallet.md)
  - [EuSepa](docs/EuSepa.md)
  - [FeeSummary](docs/FeeSummary.md)
- - [FeeSummaryV2](docs/FeeSummaryV2.md)
  - [FinancialInstrumentMetadata](docs/FinancialInstrumentMetadata.md)
  - [GbFps](docs/GbFps.md)
  - [GetBalances200Response](docs/GetBalances200Response.md)
@@ -123,7 +122,6 @@ Class | Method | HTTP request | Description
  - [IndividualIdentityIdentityDocumentsInner](docs/IndividualIdentityIdentityDocumentsInner.md)
  - [IndividualIdentityLocalized](docs/IndividualIdentityLocalized.md)
  - [IndividualIdentityLocalizedHanzi](docs/IndividualIdentityLocalizedHanzi.md)
- - [JpZengin](docs/JpZengin.md)
  - [KrKftc](docs/KrKftc.md)
  - [ListFinancialInstrumentsResponse](docs/ListFinancialInstrumentsResponse.md)
  - [ListIdentitiesResponseV3](docs/ListIdentitiesResponseV3.md)
@@ -142,21 +140,24 @@ Class | Method | HTTP request | Description
  - [PaymentsResponseV2](docs/PaymentsResponseV2.md)
  - [PayoutExecutionDetails](docs/PayoutExecutionDetails.md)
  - [PeLbtr](docs/PeLbtr.md)
+ - [PhNrps](docs/PhNrps.md)
  - [PutIdentityRequestV3](docs/PutIdentityRequestV3.md)
  - [PutRippleFinancialInstrument](docs/PutRippleFinancialInstrument.md)
  - [PutRippleIdentity](docs/PutRippleIdentity.md)
+ - [Quote](docs/Quote.md)
  - [QuoteAmountType](docs/QuoteAmountType.md)
- - [QuoteCollectionRequestV2](docs/QuoteCollectionRequestV2.md)
- - [QuoteCollectionV2](docs/QuoteCollectionV2.md)
+ - [QuoteCollection](docs/QuoteCollection.md)
+ - [QuoteCollectionRequest](docs/QuoteCollectionRequest.md)
  - [QuoteError](docs/QuoteError.md)
  - [QuoteErrorResponse](docs/QuoteErrorResponse.md)
  - [QuoteStatus](docs/QuoteStatus.md)
- - [QuoteV2](docs/QuoteV2.md)
  - [RippleFinancialInstrument](docs/RippleFinancialInstrument.md)
  - [RippleFinancialInstrumentEntry](docs/RippleFinancialInstrumentEntry.md)
  - [RippleIdentity](docs/RippleIdentity.md)
  - [RwBankPayout](docs/RwBankPayout.md)
  - [SearchPaymentsRequestV2](docs/SearchPaymentsRequestV2.md)
+ - [SgGiro](docs/SgGiro.md)
+ - [SgMeps](docs/SgMeps.md)
  - [SolWallet](docs/SolWallet.md)
  - [SortV2](docs/SortV2.md)
  - [StateTransitionV2](docs/StateTransitionV2.md)
@@ -165,7 +166,6 @@ Class | Method | HTTP request | Description
  - [TaxSummary](docs/TaxSummary.md)
  - [ThPromptpay](docs/ThPromptpay.md)
  - [TotalFeeBreakdown](docs/TotalFeeBreakdown.md)
- - [TotalFeeBreakdownV2](docs/TotalFeeBreakdownV2.md)
  - [TrackingReference](docs/TrackingReference.md)
  - [TransactionDetailsV2](docs/TransactionDetailsV2.md)
  - [TronWallet](docs/TronWallet.md)
@@ -176,6 +176,7 @@ Class | Method | HTTP request | Description
  - [UsAch](docs/UsAch.md)
  - [UsFedwire](docs/UsFedwire.md)
  - [ValidateTokenResponse](docs/ValidateTokenResponse.md)
+ - [VnBankPayout](docs/VnBankPayout.md)
  - [ZaBankPayout](docs/ZaBankPayout.md)
  - [ZmBankPayout](docs/ZmBankPayout.md)
 

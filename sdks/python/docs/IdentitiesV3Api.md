@@ -151,7 +151,7 @@ configuration = ripple_payments_direct.Configuration(
 with ripple_payments_direct.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = ripple_payments_direct.IdentitiesV3Api(api_client)
-    create_identity_request_v3 = {"identityType":"INDIVIDUAL","paymentRole":"ORIGINATOR","internalId":"customer-12345-uuid","nickName":"Alice Sender USD","tags":["sender","priority"],"validatePayoutRails":["CO_PSE"],"individual":{"firstName":"Alice","lastName":"Chen","dateOfBirth":"1990-05-14","citizenship":"US","address":{"streetAddress":["123 Main Street"],"city":"San Francisco","stateOrProvince":"CA","postalCode":"94105","country":"US"}}} # CreateIdentityRequestV3 | 
+    create_identity_request_v3 = {"identityType":"INDIVIDUAL","paymentRole":"ORIGINATOR","internalId":"customer-12345-uuid","nickName":"Alice Sender USD","tags":["sender","priority"],"validatePayoutRails":["MX_SPEI"],"individual":{"firstName":"Alice","lastName":"Chen","dateOfBirth":"1990-05-14","citizenship":"US","address":{"streetAddress":["123 Main Street"],"city":"San Francisco","stateOrProvince":"CA","postalCode":"94105","country":"US"}}} # CreateIdentityRequestV3 | 
 
     try:
         # Create an identity
@@ -275,9 +275,9 @@ void (empty response body)
 |-------------|-------------|------------------|
 **204** | Financial Instrument deactivated. |  -  |
 **400** | Invalid request. |  -  |
-**404** | Financial Instrument not found for the identity. |  -  |
+**404** | Financial Instrument not found for the identity, or already deactivated. |  -  |
 **405** | Method not allowed. |  -  |
-**409** | Conflicting resource state. Identity/Financial Instrument already deactivated or cannot be deactivated. |  -  |
+**409** | Conflicting resource state. The financial instrument&#39;s identity is deactivated. |  -  |
 **500** | Internal processing error. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -287,9 +287,9 @@ void (empty response body)
 
 Deactivate an identity
 
-Deactivate an identity and its financial instruments.
+Deactivate an identity.
 
-Deactivation is permanent and prevents further use in payments.
+Deactivation is permanent and prevents further use in payments. The identity's financial instrument remains readable, but you can no longer update or deactivate it, or add a new one.
 
 Historical versions remain available for audit.
 
@@ -813,7 +813,9 @@ Update a financial instrument
 
 Update editable fields of a financial instrument including rail-specific details and labels.
 
-The financialInstrumentType is immutable after creation.
+The request replaces the label and the rail-specific details, so include the rail-specific object with all of its required fields in every request, and include `label` to keep it.
+
+The financialInstrumentType and currency are immutable after creation.
 
 
 ### Example
@@ -849,7 +851,7 @@ with ripple_payments_direct.ApiClient(configuration) as api_client:
     api_instance = ripple_payments_direct.IdentitiesV3Api(api_client)
     identity_id = '2f4ac57f-c5ba-4051-b51f-b3565778717b' # str | The unique ID of the identity.
     financial_instrument_id = 'c7e2f5b4-d1a2-4c3a-9e1b-4d5c6f7e8a9d' # str | The ID of the financial instrument to update.
-    put_ripple_financial_instrument = {"label":"Operating account"} # PutRippleFinancialInstrument | 
+    put_ripple_financial_instrument = {"label":"Operating account","usAch":{"bankName":"Bank of Example","bankRoutingNumber":"266231608","accountNumber":"60480","accountType":"CHECKING"}} # PutRippleFinancialInstrument | 
 
     try:
         # Update a financial instrument
@@ -903,6 +905,10 @@ Update an identity
 
 Update all fields of an existing identity. Supports updates to PII fields and metadata.
 
+The request body replaces the identity's metadata and PII, so send every field the identity should keep. Optional fields you omit are removed from the new version. The `individual` or `business` object is required, and so is `internalId` for an ORIGINATOR.
+
+For a BENEFICIARY, `internalId` is optional and provides idempotency. If the identity has one, include it in every update. A PUT without it removes the `internalId`, and another identity can then use the same value.
+
 Each successful PUT creates a new version and preserves prior versions for audit.
 
 
@@ -938,7 +944,7 @@ with ripple_payments_direct.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = ripple_payments_direct.IdentitiesV3Api(api_client)
     identity_id = '2f4ac57f-c5ba-4051-b51f-b3565778717b' # str | The ID of the identity to update.
-    put_identity_request_v3 = {"nickName":"Alice Sender USD - Updated","tags":["usd","high-value"]} # PutIdentityRequestV3 | 
+    put_identity_request_v3 = {"internalId":"customer-12345","nickName":"Alice Sender USD - Updated","tags":["usd","high-value"],"individual":{"firstName":"Alice","lastName":"Chen","address":{"streetAddress":["123 Main Street"],"city":"San Francisco","stateOrProvince":"CA","postalCode":"94105","country":"US"}}} # PutIdentityRequestV3 | 
 
     try:
         # Update an identity
@@ -979,7 +985,7 @@ Name | Type | Description  | Notes
 **200** | Identity updated. Latest version returned. |  -  |
 **400** | Invalid request. |  -  |
 **404** | Identity not found. |  -  |
-**409** | Conflict - The provided internalId already exists on a different identity. |  -  |
+**409** | Conflict - The provided internalId already exists on a different identity, or the identity is already deactivated. |  -  |
 **500** | Internal processing error. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
