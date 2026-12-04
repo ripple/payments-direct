@@ -23,7 +23,6 @@ This object contains the details of the updated financial instrument.
 |**tronWallet** | [**TronWalletDTO**](TronWalletDTO.md) |  |  [optional] |
 |**solWallet** | [**SolWalletDTO**](SolWalletDTO.md) |  |  [optional] |
 |**brPix** | [**BrPixDTO**](BrPixDTO.md) |  |  [optional] |
-|**brTed** | [**BrTedDTO**](BrTedDTO.md) |  |  [optional] |
 |**caEft** | [**CaEftDTO**](CaEftDTO.md) |  |  [optional] |
 |**idBifast** | [**IdBifastDTO**](IdBifastDTO.md) |  |  [optional] |
 |**krKftc** | [**KrKftcDTO**](KrKftcDTO.md) |  |  [optional] |

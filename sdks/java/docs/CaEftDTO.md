@@ -2,7 +2,7 @@
 
 # CaEftDTO
 
-Rails: EFT  Rail Definitions:  EFT: - Availability: Business days only - Limit: CAD 1,000,000 - Settlement: T+1 - Cut-off time: ~4:30 PM EST - Banking holidays: Canadian banking holidays apply  Routing Evaluation Order: Not applicable 
+Rails: EFT  Rail Definitions:  EFT: - Availability: Business days only - Limit: CAD 600,000 - Settlement: T+1 - Cut-off time: 4:00 PM ET - Banking holidays: Canadian banking holidays apply  Routing Evaluation Order: Not applicable 
 
 ## Properties
 

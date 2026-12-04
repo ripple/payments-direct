@@ -22,7 +22,6 @@ Name | Type | Description | Notes
 **tron_wallet** | [**TronWallet**](TronWallet.md) |  | [optional] 
 **sol_wallet** | [**SolWallet**](SolWallet.md) |  | [optional] 
 **br_pix** | [**BrPix**](BrPix.md) |  | [optional] 
-**br_ted** | [**BrTed**](BrTed.md) |  | [optional] 
 **ca_eft** | [**CaEft**](CaEft.md) |  | [optional] 
 **id_bifast** | [**IdBifast**](IdBifast.md) |  | [optional] 
 **kr_kftc** | [**KrKftc**](KrKftc.md) |  | [optional] 

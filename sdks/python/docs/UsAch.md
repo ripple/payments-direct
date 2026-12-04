@@ -1,6 +1,6 @@
 # UsAch
 
-Rails: RTP, ACH  Rail Definitions:  RTP:   - Availability: 24/7/365   - Limit: $5,000,000   - Settlement: <5 minutes   - Cut-off time: None   - Banking holidays: Not applicable  ACH:   - Availability: Business days only   - Limit: $1,000,000   - Settlement: Same-day   - Cut-off time: 3:00 PM EST   - Banking holidays: U.S. banking holidays apply  Routing Evaluation Order:    1. RTP      - Conditions: beneficiary account is RTP-addressable AND amount ≤ $5,000,000   2. ACH      - Conditions: otherwise applicable 
+Rails: RTP, ACH  Rail Definitions:  RTP:   - Availability: 24/7/365   - Limit: $5,000,000   - Settlement: <5 minutes   - Cut-off time: None   - Banking holidays: Not applicable  ACH:   - Availability: Business days only   - Limit: $1,000,000   - Settlement: Same-day   - Cut-off time: 3:30 PM ET   - Banking holidays: U.S. banking holidays apply  Routing Evaluation Order:    1. RTP      - Conditions: beneficiary account is RTP-addressable AND amount ≤ $5,000,000   2. ACH      - Conditions: otherwise applicable 
 
 ## Properties
 
