@@ -44,7 +44,7 @@ info:
     name: Apache 2.0
     url: http://apache.org
   title: Payments Direct API
-  version: "2026.04"
+  version: "2026.03"
 servers:
 - description: UAT environment with simulated currency
   url: https://api.test.ripple.com
@@ -78,13 +78,14 @@ tags:
   name: IdentitiesV3
   x-displayName: Identities
 - description: |
-    Use these API operations to create and retrieve quotes. A quote collection contains one quote for each payment rail available for the corridor, and each quote names its payment rail, so you can compare the quotes and choose one.
+    Use these API operations to manage your quotes.
+
 
     | Operation | Method | Description |
     | --- | --- | --- |
-    | [Create quote collection](#operation/createQuoteCollectionV2) | POST | Create a collection of quotes, one for each available payment rail. |
-    | [Get quote collection](#operation/getQuoteCollectionV2) | GET | Get a quote collection by ID. |
-    | [Get a quote](#operation/getQuoteV2) | GET | Get a specific quote by ID. |
+    | [Create quote collection](#operation/createQuoteCollection) | POST | Create a collection of quotes.  |
+    | [Get quote collection](#operation/getQuoteCollection) | GET | Get a quote collection by ID. |
+    | [Get a quote](#operation/getQuote) | GET | Get a specific quote by ID.  |
   name: Quote
   x-displayName: Quotes
 - description: |
@@ -1627,23 +1628,15 @@ paths:
       x-content-type: application/json
       x-accepts:
       - application/json
-  /v3/quotes/quote-collection:
+  /v2/quotes/quote-collection:
     post:
-      description: |
-        Creates a collection of quotes for a proposed payment, one for each payment rail available for the corridor. A payment rail Ripple can't price is left out. Each quote has its own `quoteId`, `paymentRail`, exchange rate, and fees, and all quotes in the collection have the same expiry time. To create the payment, use the `quoteId` of the quote you choose.
-
-        To request a quote for one payment rail only, include `paymentRail`. For valid values, see [Payment rail reference](/products/payments-direct-2/api-docs/integration-resources/payment-rail-reference).
-
-        **Request notes:**
-        - `payoutCategory` and `destinationBlockchainNetwork` aren't part of the request. For a stablecoin payout, the blockchain network is the payment rail, and you omit `destinationCountry`.
-        - `paymentRail` is an optional request field.
-        - The `payinCategory` values `FUNDED` and `T_PLUS_ONE` are not accepted. Use `PRE_FUNDING` in place of `FUNDED`, and `CREDIT_FUNDING` in place of `T_PLUS_ONE`.
-      operationId: createQuoteCollectionV2
+      description: Creates a collection of quotes for a proposed payment.
+      operationId: createQuoteCollection
       requestBody:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/QuoteCollectionRequestV2'
+              $ref: '#/components/schemas/QuoteCollectionRequest'
         description: Create quote collection request
         required: true
       responses:
@@ -1651,7 +1644,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/QuoteCollectionV2'
+                $ref: '#/components/schemas/QuoteCollection'
           description: Creates a collection of quotes
         "400":
           content:
@@ -1678,6 +1671,13 @@ paths:
               schema:
                 $ref: '#/components/schemas/QuoteErrorResponse'
           description: Internal server error
+        "503":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QuoteErrorResponse'
+          description: A maintenance window is in force for this corridor. The error
+            description states when service is expected to resume.
       security:
       - Bearer: []
       summary: Create quote collection
@@ -1686,13 +1686,9 @@ paths:
       x-content-type: application/json
       x-accepts:
       - application/json
-  /v3/quotes/quote-collection/{quote-collection-id}:
+  /v2/quotes/quote-collection/{quote-collection-id}:
     get:
-      description: |
-        Retrieve a previously created quote collection by its unique identifier.
-
-        Use this endpoint to check the status of quotes (ACTIVE or EXPIRED) and retrieve quote details needed for payment creation.
-      operationId: getQuoteCollectionV2
+      operationId: getQuoteCollection
       parameters:
       - description: The unique identifier of the quote collection you want to retrieve
         explode: false
@@ -1709,7 +1705,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/QuoteCollectionV2'
+                $ref: '#/components/schemas/QuoteCollection'
           description: Valid quote collection found
         "401":
           content:
@@ -1743,18 +1739,9 @@ paths:
       - Quote
       x-accepts:
       - application/json
-  /v3/quotes/{quote-id}:
+  /v2/quotes/{quote-id}:
     get:
-      description: |
-        Retrieve a specific quote by its unique identifier.
-
-        Use this endpoint to:
-        - Verify quote details before creating a payment
-        - Check if a quote is still active (not expired)
-        - Retrieve the `quoteId` needed for payment creation
-
-        **Note:** Quotes expire after a defined period. Check the `quoteStatus` field to confirm the quote is `ACTIVE` before using it to create a payment.
-      operationId: getQuoteV2
+      operationId: getQuote
       parameters:
       - description: The unique identifier of the quote to retrieve
         explode: false
@@ -1771,7 +1758,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/QuoteV2'
+                $ref: '#/components/schemas/Quote'
           description: Valid quote found
         "401":
           content:
@@ -1800,7 +1787,7 @@ paths:
           description: Internal server error
       security:
       - Bearer: []
-      summary: Get a quote
+      summary: Get quote
       tags:
       - Quote
       x-accepts:
@@ -4439,12 +4426,6 @@ components:
             - TRON_USDT
             walletAddress: T9yD14Nj9j7xAB4dbGeiX9h8unkKHxuWwb
             network: TRON
-          brTed:
-            bankCode: bankCode
-            branchNumber: branchNumber
-            accountType: SAVINGS
-            bankName: bankName
-            accountNumber: accountNumber
           ethWallet:
             cryptoInstitutionName: Bitso
             supportedCorridors:
@@ -4612,12 +4593,6 @@ components:
           - TRON_USDT
           walletAddress: T9yD14Nj9j7xAB4dbGeiX9h8unkKHxuWwb
           network: TRON
-        brTed:
-          bankCode: bankCode
-          branchNumber: branchNumber
-          accountType: SAVINGS
-          bankName: bankName
-          accountNumber: accountNumber
         ethWallet:
           cryptoInstitutionName: Bitso
           supportedCorridors:
@@ -4708,13 +4683,11 @@ components:
           type: string
           x-requiredByBeneficiaryFor:
           - BR_PIX
-          - BR_TED
           - CL_TEF
           - PE_LBTR
           - AR_INTERBANKING
           x-requiredByOriginatorFor:
           - BR_PIX
-          - BR_TED
           - CL_TEF
           - PE_LBTR
           - AR_INTERBANKING
@@ -4727,7 +4700,6 @@ components:
           type: string
           x-requiredByBeneficiaryFor:
           - BR_PIX
-          - BR_TED
           - NG_BANK_PAYOUT
           - GH_BANK_PAYOUT
           - RW_BANK_PAYOUT
@@ -4746,7 +4718,6 @@ components:
           - VN_BANK_PAYOUT
           x-requiredByOriginatorFor:
           - BR_PIX
-          - BR_TED
           - NG_BANK_PAYOUT
           - ID_BIFAST
           - KR_KFTC
@@ -4772,7 +4743,6 @@ components:
           type: array
           x-requiredByBeneficiaryFor:
           - BR_PIX
-          - BR_TED
           - CA_EFT
           - CN_BANK_PAYOUT
           - CL_TEF
@@ -4786,7 +4756,6 @@ components:
           x-requiredByOriginatorFor:
           - CA_EFT
           - BR_PIX
-          - BR_TED
           - EU_SEPA
           - CN_CFXPS
           - CN_BANK_PAYOUT
@@ -4812,7 +4781,6 @@ components:
           pattern: "^[A-Z]+$"
           type: string
           x-requiredByBeneficiaryFor:
-          - BR_TED
           - NG_BANK_PAYOUT
           - ID_BIFAST
           - KR_KFTC
@@ -4830,7 +4798,6 @@ components:
           - VN_BANK_PAYOUT
           x-requiredByOriginatorFor:
           - BR_PIX
-          - BR_TED
           - CL_TEF
           - ID_BIFAST
           - KR_KFTC
@@ -4924,7 +4891,6 @@ components:
           type: string
           x-requiredByBeneficiaryFor:
           - BR_PIX
-          - BR_TED
           - CL_TEF
           - PE_LBTR
           - AR_INTERBANKING
@@ -4949,7 +4915,6 @@ components:
           - CN_BANK_PAYOUT
           x-requiredByBeneficiaryFor:
           - BR_PIX
-          - BR_TED
           - NG_BANK_PAYOUT
           - GH_BANK_PAYOUT
           - RW_BANK_PAYOUT
@@ -4993,7 +4958,6 @@ components:
           type: array
           x-requiredByBeneficiaryFor:
           - BR_PIX
-          - BR_TED
           - CN_BANK_PAYOUT
           - ID_BIFAST
           - KR_KFTC
@@ -5005,7 +4969,6 @@ components:
           - AR_INTERBANKING
           x-requiredByOriginatorFor:
           - BR_PIX
-          - BR_TED
           - CN_BANK_PAYOUT
           - CL_TEF
           - ID_BIFAST
@@ -5028,7 +4991,6 @@ components:
           - EU_SEPA
           - GB_FPS
           - BR_PIX
-          - BR_TED
           - CA_EFT
           - CL_TEF
           - PE_LBTR
@@ -5038,7 +5000,6 @@ components:
           - EU_SEPA
           - GB_FPS
           - BR_PIX
-          - BR_TED
           - ID_BIFAST
           - KR_KFTC
           - CL_TEF
@@ -5061,7 +5022,6 @@ components:
           type: string
           x-requiredByOriginatorFor:
           - BR_PIX
-          - BR_TED
           - CL_TEF
           - PE_LBTR
           - AR_INTERBANKING
@@ -5075,7 +5035,6 @@ components:
           type: string
           x-requiredByBeneficiaryFor:
           - BR_PIX
-          - BR_TED
           - CL_TEF
           - IN_NEFT
           - ID_BIFAST
@@ -5089,7 +5048,6 @@ components:
           - VN_BANK_PAYOUT
           x-requiredByOriginatorFor:
           - BR_PIX
-          - BR_TED
           - CN_BANK_PAYOUT
           - CL_TEF
           - ID_BIFAST
@@ -5204,7 +5162,6 @@ components:
       - TRON_WALLET
       - SOL_WALLET
       - BR_PIX
-      - BR_TED
       - CA_EFT
       - ID_BIFAST
       - KR_KFTC
@@ -5247,13 +5204,12 @@ components:
         SOL_WALLET: Solana-based crypto transactions using blockchain wallet addresses.
         BR_PIX: Brazil's instant payment platform developed by the Central Bank of
           Brazil.
-        BR_TED: Brazil's Electronic Funds Transfer system for high-value transactions.
         CA_EFT: Canada's Electronic Funds Transfer system for batch processing.
         IN_NEFT: India National Electronic Funds Transfer - bank payout for INR denominated
           transfers using IFSC routing codes.
         AU_NPP: "Australia New Payments Platform - real-time payment rail for AUD-denominated\
-          \ domestic transfers, with Direct Entry (BECS) fallback for high-value and\
-          \ batch."
+          \ domestic transfers, with automatic Direct Entry (BECS) fallback when the\
+          \ beneficiary's bank or account cannot receive over NPP."
         SG_GIRO: Singapore Interbank GIRO - business-day batch payment rail for SGD-denominated
           domestic transfers.
         SG_MEPS: Singapore RTGS via MEPS+ - real-time gross settlement for high-value
@@ -5390,7 +5346,6 @@ components:
           - TRON_WALLET
           - SOL_WALLET
           - BR_PIX
-          - BR_TED
           - CA_EFT
           - ID_BIFAST
           - KR_KFTC
@@ -5434,13 +5389,13 @@ components:
             SOL_WALLET: Solana-based crypto transactions using blockchain wallet addresses.
             BR_PIX: Brazil's instant payment platform developed by the Central Bank
               of Brazil.
-            BR_TED: Brazil's Electronic Funds Transfer system for high-value transactions.
             CA_EFT: Canada's Electronic Funds Transfer system for batch processing.
             IN_NEFT: India National Electronic Funds Transfer - bank payout for INR
               denominated transfers using IFSC routing codes.
             AU_NPP: "Australia New Payments Platform - real-time payment rail for\
-              \ AUD-denominated domestic transfers, with Direct Entry (BECS) fallback\
-              \ for high-value and batch."
+              \ AUD-denominated domestic transfers, with automatic Direct Entry (BECS)\
+              \ fallback when the beneficiary's bank or account cannot receive over\
+              \ NPP."
             SG_GIRO: Singapore Interbank GIRO - business-day batch payment rail for
               SGD-denominated domestic transfers.
             SG_MEPS: Singapore RTGS via MEPS+ - real-time gross settlement for high-value
@@ -5545,7 +5500,7 @@ components:
           - Availability: Business days only
           - Limit: $1,000,000
           - Settlement: Same-day
-          - Cut-off time: 3:00 PM EST
+          - Cut-off time: 3:30 PM ET
           - Banking holidays: U.S. banking holidays apply
 
         Routing Evaluation Order:
@@ -6178,7 +6133,7 @@ components:
 
         PIX:
         - Availability: 24/7/365
-        - Limit: No limit
+        - Limit: BRL 1,000,000
         - Settlement: Instant
         - Cut-off time: None
         - Banking holidays: Not applicable
@@ -6241,61 +6196,6 @@ components:
       - pixKey
       - pixKeyType
       type: object
-    br-ted:
-      description: "Rails: TED\n\nRail Definitions:\n\nTED:\n- Availability: Business\
-        \ days only\n- Limit: No limit\n- Settlement: Same-day\n- Cut-off time: ~5:00\
-        \ PM BRT \n- Banking holidays: Brazil banking holidays apply\n\nRouting Evaluation\
-        \ Order: Not applicable\n"
-      example:
-        bankCode: bankCode
-        branchNumber: branchNumber
-        accountType: SAVINGS
-        bankName: bankName
-        accountNumber: accountNumber
-      properties:
-        bankName:
-          description: The name of the identity's bank
-          maxLength: 140
-          minLength: 2
-          pattern: "^(?![ .,'&\\/()-])(?!.*([ .,'&\\/()-])\\1)[\\p{L}\\p{N} .,'&\\\
-            /()-]+(?<![ .,'&\\/-])?$"
-          type: string
-        bankCode:
-          description: The code of the identity's bank (BICFI code)
-          maxLength: 11
-          minLength: 8
-          pattern: "^[A-Za-z0-9]+$"
-          type: string
-        branchNumber:
-          description: The branch number of the identity's bank account
-          maxLength: 6
-          minLength: 4
-          pattern: "^\\d{4}(-?[0-9X])?$"
-          type: string
-        accountNumber:
-          description: The identity's account number associated with the Account Identification
-            Scheme
-          maxLength: 14
-          minLength: 5
-          pattern: ^\d+$
-          type: string
-        accountType:
-          description: "The identity's account type (Savings, Checking etc.)"
-          example: SAVINGS
-          type: string
-          x-extensible-enum:
-          - CHECKING
-          - SAVINGS
-          x-enumDescriptions:
-            CHECKING: Checking account
-            SAVINGS: Savings account
-      required:
-      - accountNumber
-      - accountType
-      - bankCode
-      - bankName
-      - branchNumber
-      type: object
     ca-eft:
       description: |
         Rails: EFT
@@ -6304,9 +6204,9 @@ components:
 
         EFT:
         - Availability: Business days only
-        - Limit: CAD 1,000,000
+        - Limit: CAD 600,000
         - Settlement: T+1
-        - Cut-off time: ~4:30 PM EST
+        - Cut-off time: 4:00 PM ET
         - Banking holidays: Canadian banking holidays apply
 
         Routing Evaluation Order: Not applicable
@@ -6562,23 +6462,24 @@ components:
 
         NPP:
         - Availability: 24/7/365
-        - Limit: AUD 20,000 per transaction (higher with arrangement)
-        - Settlement: Real-time (within 15 minutes)
+        - Limit: Varies by payout route
+        - Settlement: Real-time
         - Cut-off time: None
         - Banking holidays: Not applicable
 
         Direct Entry (BECS):
         - Availability: Business days only
-        - Limit: No limit
+        - Limit: Varies by payout route
         - Settlement: Same-day or next business day
         - Cut-off time: Bank-dependent
-        - Banking holidays: Australian banking holidays apply
+        - Banking holidays: Not applicable
 
-        Routing Evaluation Order:
-          1. NPP
-             - Conditions: beneficiary account is NPP-addressable AND amount ≤ AUD 20,000
-          2. Direct Entry
-             - Conditions: otherwise applicable
+        Rail Selection:
+          A payment cannot be directed to a rail from the request. NPP carries the
+          payment unless the beneficiary's bank cannot be reached over NPP, or the
+          beneficiary's account cannot accept the payment over NPP, in which case Direct
+          Entry carries it instead. Those are the only two cases, and the amount never
+          decides the rail.
       example:
         bankName: bankName
         bsbCode: bsbCode
@@ -7012,13 +6913,29 @@ components:
       - bankName
       type: object
     ae-ipi:
-      description: "Rails: IPI, FTS\n\nRail Definitions:\n\nIPI:\n- Availability:\
-        \ 24/7/365\n- Limit: AED 25,000\n- Settlement: Instant\n- Cut-off time: None\n\
-        - Banking holidays: Not applicable\n\nFTS:\n- Availability: Business days\
-        \ only\n- Limit: No limit\n- Settlement: Same-day\n- Cut-off time: ~2:00 PM\
-        \ GST\n- Banking holidays: UAE Central Bank holidays apply\n\nRouting Evaluation\
-        \ Order:\n  1. IPI  \n     - Conditions: beneficiary account is IPI-addressable\
-        \ AND amount ≤ AED 25,000\n  2. FTS  \n     - Conditions: otherwise applicable\n"
+      description: |
+        Rails: IPI, FTS
+
+        Rail Definitions:
+
+        IPI:
+        - Availability: 24/7/365
+        - Limit: AED 50,000
+        - Settlement: Instant
+        - Cut-off time: None
+        - Banking holidays: Not applicable
+
+        FTS:
+        - Availability: Business days only
+        - Limit: No limit
+        - Settlement: Same-day
+        - Cut-off time: 18:00 GST
+        - Banking holidays: UAE Central Bank holidays apply
+
+        Rail Selection:
+          A payment of AED 50,000 or less goes over IPI, and a payment above AED 50,000
+          goes over FTS. Some purpose codes are carried only by FTS, so a payment that
+          uses one goes over FTS whatever its amount.
       example:
         iban: iban
         bankName: bankName
@@ -7178,8 +7095,6 @@ components:
           $ref: '#/components/schemas/sol-wallet'
         brPix:
           $ref: '#/components/schemas/br-pix'
-        brTed:
-          $ref: '#/components/schemas/br-ted'
         caEft:
           $ref: '#/components/schemas/ca-eft'
         idBifast:
@@ -7403,12 +7318,6 @@ components:
           - TRON_USDT
           walletAddress: T9yD14Nj9j7xAB4dbGeiX9h8unkKHxuWwb
           network: TRON
-        brTed:
-          bankCode: bankCode
-          branchNumber: branchNumber
-          accountType: SAVINGS
-          bankName: bankName
-          accountNumber: accountNumber
         ethWallet:
           cryptoInstitutionName: Bitso
           supportedCorridors:
@@ -7529,9 +7438,9 @@ components:
           to send.
         DESTINATION_AMOUNT: Specify this value to get a quote for the amount that
           the beneficiary should receive.
-    QuoteCollectionRequestV2:
+    QuoteCollectionRequest:
       additionalProperties: false
-      description: Request to create a quote collection with `POST /v3/quotes/quote-collection`.
+      description: Request to create a quote collection
       properties:
         quoteAmount:
           description: The amount for which you wish to receive a collection of quotes.
@@ -7562,13 +7471,25 @@ components:
           description: |
             The country where the beneficiary is located specified in Alpha-2 Code format as defined in the ISO CountryCode ISO 3166-1 list. If the beneficiary is an individual, then this value is their country of residence. If the beneficiary is an institution, then this value is their country of incorporation.
 
-            Required for a fiat payout; omitting it returns `USR_017`. Omit it for a stablecoin payout, or the request fails.
-          example: MX
+            Required for a fiat payout; omitting it returns `USR_017`. Ignored for a stablecoin payout.
+          example: PH
           pattern: "^[a-zA-Z]{2}$"
           type: string
+        payoutCategory:
+          description: The name of the payout category.
+          example: BANK
+          maxLength: 128
+          minLength: 1
+          type: string
+          x-enumDescriptions:
+            BANK: Indicates that the payout will be made in fiat currency to a recipient's
+              bank account through local banking rails.
+            CRYPTO: Indicates that the payout will be made in stablecoin to a recipient's
+              crypto wallet address.
         payinCategory:
           description: The name of the pay in category indicating how this payment
-            will be funded.
+            will be funded. The values FUNDED and T_PLUS_ONE are deprecated and will
+            be removed in a future release.
           example: PRE_FUNDING
           maxLength: 128
           minLength: 1
@@ -7580,21 +7501,26 @@ components:
               outstanding invoice.
             JIT_FUNDING: Indicates that the payment is being made and you will pay
               the outstanding amount before the payment expires.
-        paymentRail:
+            FUNDED: Indicates that the payment is being made from funds you've deposited
+              with Ripple.
+            T_PLUS_ONE: Indicates the payment is being made and you will pay the outstanding
+              invoice.
+        destinationBlockchainNetwork:
           description: |
-            The payment rail to quote. Include it to request a quote for this payment rail only. If you omit it, the collection contains a quote for each payment rail available for the corridor. For valid values, see [Payment rail reference](/products/payments-direct-2/api-docs/integration-resources/payment-rail-reference).
-          example: SPEI
-          maxLength: 50
+            The name of the blockchain network on which the beneficiary will receive this payment. Required for a stablecoin payout; omitting it returns `USR_017`.
+          example: Ethereum
+          maxLength: 20
           minLength: 1
           type: string
       required:
       - destinationCurrency
       - payinCategory
+      - payoutCategory
       - quoteAmount
       - quoteAmountType
       - sourceCurrency
       type: object
-    QuoteV2:
+    Quote:
       additionalProperties: false
       example:
         sourceCountry: US
@@ -7603,22 +7529,18 @@ components:
           feeCurrency: USD
           feeBreakdown:
           - feeDescription: The service fee charged for this transaction.
-            paymentRail: SPEI
             calculatedFee: 2.43
             feeName: Service fee
           - feeDescription: The service fee charged for this transaction.
-            paymentRail: SPEI
             calculatedFee: 2.43
             feeName: Service fee
         - totalFee: 12.23
           feeCurrency: USD
           feeBreakdown:
           - feeDescription: The service fee charged for this transaction.
-            paymentRail: SPEI
             calculatedFee: 2.43
             feeName: Service fee
           - feeDescription: The service fee charged for this transaction.
-            paymentRail: SPEI
             calculatedFee: 2.43
             feeName: Service fee
         taxes:
@@ -7647,14 +7569,16 @@ components:
         quoteAmountType: SOURCE_AMOUNT
         sourceCurrency: USD
         destinationCountry: MX
+        destinationBlockchainNetwork: Ethereum
         quoteId: 7ea3399c-1234-5678-8d8f-d320ea406630
         quoteStatus: ACTIVE
         expiresAt: 2023-11-02T18:26:00.000123Z
         createdAt: 2023-11-02T18:26:00.000123Z
         payinCategory: PRE_FUNDING
-        paymentRail: SPEI
+        paymentRail: RTP
         destinationCurrency: MXN
         sourceAmount: 123.45
+        payoutCategory: BANK
         destinationAmount: 2438.19
         adjustedExchangeRate:
           adjustedRate: 2
@@ -7671,13 +7595,19 @@ components:
         quoteAmountType:
           $ref: '#/components/schemas/QuoteAmountType'
         sourceAmount:
-          description: Amount to be sent by the originator.
+          description: |
+            Amount to be sent by the originator. The value is rounded to the number of decimal
+            places defined by the ISO 4217 standard for the source currency (for example, 2 for
+            USD/EUR, 0 for KRW, 3 for BHD/KWD), using HALF_UP rounding mode.
           example: 123.45
           format: double
           minimum: 1
           type: number
         destinationAmount:
-          description: Amount to be received by destination
+          description: |
+            Amount to be received by the beneficiary. The value is rounded to the number of decimal
+            places defined by the ISO 4217 standard for the destination currency (for example, 2 for
+            USD/EUR, 0 for KRW, 3 for BHD/KWD), using HALF_UP rounding mode.
           example: 2438.19
           format: double
           minimum: 1
@@ -7706,6 +7636,12 @@ components:
           example: MX
           pattern: "^[a-zA-Z]{2}$"
           type: string
+        payoutCategory:
+          description: Name of the payout category specified in the quote request.
+          example: BANK
+          maxLength: 128
+          minLength: 1
+          type: string
         payinCategory:
           description: The name of payin category specified in the quote request.
           example: PRE_FUNDING
@@ -7717,7 +7653,7 @@ components:
         fees:
           description: A summary of fees included in this quote.
           items:
-            $ref: '#/components/schemas/FeeSummaryV2'
+            $ref: '#/components/schemas/FeeSummary'
           type: array
         taxes:
           description: A summary of taxes included in this quote.
@@ -7738,20 +7674,28 @@ components:
           maxLength: 128
           minLength: 1
           type: string
+        destinationBlockchainNetwork:
+          description: The name of the blockchain network on which the beneficiary
+            will receive this payment.
+          example: Ethereum
+          maxLength: 20
+          minLength: 1
+          type: string
         paymentRail:
           description: The payment rail used for this quote.
-          example: SPEI
+          example: RTP
           maxLength: 50
           minLength: 1
           type: string
       required:
       - destinationCurrency
       - payinCategory
+      - payoutCategory
       - quoteId
       - quoteStatus
       - sourceCurrency
       type: object
-    QuoteCollectionV2:
+    QuoteCollection:
       additionalProperties: false
       example:
         quoteCollectionId: 11111111-aaaa-2222-bbbb-222222222222
@@ -7762,22 +7706,18 @@ components:
             feeCurrency: USD
             feeBreakdown:
             - feeDescription: The service fee charged for this transaction.
-              paymentRail: SPEI
               calculatedFee: 2.43
               feeName: Service fee
             - feeDescription: The service fee charged for this transaction.
-              paymentRail: SPEI
               calculatedFee: 2.43
               feeName: Service fee
           - totalFee: 12.23
             feeCurrency: USD
             feeBreakdown:
             - feeDescription: The service fee charged for this transaction.
-              paymentRail: SPEI
               calculatedFee: 2.43
               feeName: Service fee
             - feeDescription: The service fee charged for this transaction.
-              paymentRail: SPEI
               calculatedFee: 2.43
               feeName: Service fee
           taxes:
@@ -7806,14 +7746,16 @@ components:
           quoteAmountType: SOURCE_AMOUNT
           sourceCurrency: USD
           destinationCountry: MX
+          destinationBlockchainNetwork: Ethereum
           quoteId: 7ea3399c-1234-5678-8d8f-d320ea406630
           quoteStatus: ACTIVE
           expiresAt: 2023-11-02T18:26:00.000123Z
           createdAt: 2023-11-02T18:26:00.000123Z
           payinCategory: PRE_FUNDING
-          paymentRail: SPEI
+          paymentRail: RTP
           destinationCurrency: MXN
           sourceAmount: 123.45
+          payoutCategory: BANK
           destinationAmount: 2438.19
           adjustedExchangeRate:
             adjustedRate: 2
@@ -7823,22 +7765,18 @@ components:
             feeCurrency: USD
             feeBreakdown:
             - feeDescription: The service fee charged for this transaction.
-              paymentRail: SPEI
               calculatedFee: 2.43
               feeName: Service fee
             - feeDescription: The service fee charged for this transaction.
-              paymentRail: SPEI
               calculatedFee: 2.43
               feeName: Service fee
           - totalFee: 12.23
             feeCurrency: USD
             feeBreakdown:
             - feeDescription: The service fee charged for this transaction.
-              paymentRail: SPEI
               calculatedFee: 2.43
               feeName: Service fee
             - feeDescription: The service fee charged for this transaction.
-              paymentRail: SPEI
               calculatedFee: 2.43
               feeName: Service fee
           taxes:
@@ -7867,14 +7805,16 @@ components:
           quoteAmountType: SOURCE_AMOUNT
           sourceCurrency: USD
           destinationCountry: MX
+          destinationBlockchainNetwork: Ethereum
           quoteId: 7ea3399c-1234-5678-8d8f-d320ea406630
           quoteStatus: ACTIVE
           expiresAt: 2023-11-02T18:26:00.000123Z
           createdAt: 2023-11-02T18:26:00.000123Z
           payinCategory: PRE_FUNDING
-          paymentRail: SPEI
+          paymentRail: RTP
           destinationCurrency: MXN
           sourceAmount: 123.45
+          payoutCategory: BANK
           destinationAmount: 2438.19
           adjustedExchangeRate:
             adjustedRate: 2
@@ -7889,78 +7829,12 @@ components:
         quotes:
           description: List of quotes
           items:
-            $ref: '#/components/schemas/QuoteV2'
+            $ref: '#/components/schemas/Quote'
           minItems: 0
           type: array
       required:
       - quoteCollectionId
       - quotes
-      type: object
-    TotalFeeBreakdownV2:
-      additionalProperties: false
-      description: A breakdown of the total fees included in this quote.
-      example:
-        feeDescription: The service fee charged for this transaction.
-        paymentRail: SPEI
-        calculatedFee: 2.43
-        feeName: Service fee
-      properties:
-        calculatedFee:
-          description: Value of the fee when the configured fee unit is applied against
-            the `value`.
-          example: 2.43
-          format: double
-          type: number
-        feeName:
-          description: The name of the fee.
-          example: Service fee
-          maxLength: 128
-          minLength: 1
-          type: string
-        feeDescription:
-          description: Description of the fee.
-          example: The service fee charged for this transaction.
-          maxLength: 256
-          minLength: 1
-          type: string
-        paymentRail:
-          description: The payment rail associated with this fee line item.
-          example: SPEI
-          maxLength: 30
-          minLength: 1
-          type: string
-      type: object
-    FeeSummaryV2:
-      description: A summary of fees included in this quote.
-      example:
-        totalFee: 12.23
-        feeCurrency: USD
-        feeBreakdown:
-        - feeDescription: The service fee charged for this transaction.
-          paymentRail: SPEI
-          calculatedFee: 2.43
-          feeName: Service fee
-        - feeDescription: The service fee charged for this transaction.
-          paymentRail: SPEI
-          calculatedFee: 2.43
-          feeName: Service fee
-      properties:
-        totalFee:
-          description: The value of the total fee included in this quote.
-          example: 12.23
-          format: double
-          type: number
-        feeCurrency:
-          description: The currency in which fees are charged.
-          example: USD
-          pattern: "^[a-zA-Z]{3,5}$"
-          type: string
-        feeBreakdown:
-          description: An array of fees that provides a breakdown of how the total
-            fees is calculated for this quote.
-          items:
-            $ref: '#/components/schemas/TotalFeeBreakdownV2'
-          type: array
       type: object
     getBalances_200_response_balances_inner:
       description: Customer available prefund balance for specific currency
@@ -8284,7 +8158,6 @@ components:
           - SOL_WALLET
           - BR_PIX
           - CL_TEF
-          - BR_TED
           - CA_EFT
           - AE_IPI
           - ID_BIFAST
@@ -8310,7 +8183,6 @@ components:
           - SOL_WALLET
           - BR_PIX
           - CL_TEF
-          - BR_TED
           - CA_EFT
           - AE_IPI
           - ID_BIFAST
@@ -8342,7 +8214,6 @@ components:
           - SOL_WALLET
           - BR_PIX
           - CL_TEF
-          - BR_TED
           - CA_EFT
           - AE_IPI
           - ID_BIFAST
@@ -8368,7 +8239,6 @@ components:
           - SOL_WALLET
           - BR_PIX
           - CL_TEF
-          - BR_TED
           - CA_EFT
           - AE_IPI
           - ID_BIFAST
@@ -8420,9 +8290,6 @@ components:
           - corridor: BR_PIX
             values:
             - TAX_ID
-          - corridor: BR_TED
-            values:
-            - TAX_ID
           - corridor: CL_TEF
             values:
             - TAX_ID
@@ -8434,9 +8301,6 @@ components:
             values:
             - TAX_ID
           - corridor: BR_PIX
-            values:
-            - TAX_ID
-          - corridor: BR_TED
             values:
             - TAX_ID
           - corridor: CL_TEF
@@ -8534,7 +8398,6 @@ components:
           - SOL_WALLET
           - BR_PIX
           - CL_TEF
-          - BR_TED
           - CA_EFT
           - AE_IPI
           - ID_BIFAST
@@ -8560,7 +8423,6 @@ components:
           - SOL_WALLET
           - BR_PIX
           - CL_TEF
-          - BR_TED
           - CA_EFT
           - AE_IPI
           - ID_BIFAST
@@ -8592,7 +8454,6 @@ components:
           - SOL_WALLET
           - BR_PIX
           - CL_TEF
-          - BR_TED
           - CA_EFT
           - AE_IPI
           - ID_BIFAST
@@ -8618,7 +8479,6 @@ components:
           - SOL_WALLET
           - BR_PIX
           - CL_TEF
-          - BR_TED
           - CA_EFT
           - AE_IPI
           - ID_BIFAST
@@ -8686,10 +8546,6 @@ components:
             values:
             - PASSPORT
             - TAX_ID
-          - corridor: BR_TED
-            values:
-            - PASSPORT
-            - TAX_ID
           - corridor: CL_TEF
             values:
             - PASSPORT
@@ -8724,7 +8580,16 @@ components:
             - PASSPORT
           - corridor: TH_PROMPTPAY
             values:
+            - ALIEN_REGISTRATION
+            - NATIONAL_ID_NUMBER
             - PASSPORT
+            - TAX_ID
+          - corridor: VN_BANK_PAYOUT
+            values:
+            - ALIEN_REGISTRATION
+            - NATIONAL_ID_NUMBER
+            - PASSPORT
+            - TAX_ID
           x-additionalEnumValuesByOriginatorFor:
           - corridor: CN_BANK_PAYOUT
             values:
@@ -8736,9 +8601,6 @@ components:
             - NATIONAL_ID_NUMBER
             - SSN
           - corridor: BR_PIX
-            values:
-            - TAX_ID
-          - corridor: BR_TED
             values:
             - TAX_ID
           - corridor: CL_TEF
@@ -8775,7 +8637,13 @@ components:
           - ID_BIFAST
           - KR_KFTC
           - SG_GIRO
-          - TH_PROMPTPAY
+          x-requiredByOriginatorForDocumentTypes:
+          - corridor: TH_PROMPTPAY
+            values:
+            - PASSPORT
+          - corridor: VN_BANK_PAYOUT
+            values:
+            - PASSPORT
       required:
       - idNumber
       - idType

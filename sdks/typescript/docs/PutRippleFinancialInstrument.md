@@ -22,7 +22,6 @@ Name | Type | Description | Notes
 **tronWallet** | [**TronWallet**](TronWallet.md) |  | [optional] [default to undefined]
 **solWallet** | [**SolWallet**](SolWallet.md) |  | [optional] [default to undefined]
 **brPix** | [**BrPix**](BrPix.md) |  | [optional] [default to undefined]
-**brTed** | [**BrTed**](BrTed.md) |  | [optional] [default to undefined]
 **caEft** | [**CaEft**](CaEft.md) |  | [optional] [default to undefined]
 **idBifast** | [**IdBifast**](IdBifast.md) |  | [optional] [default to undefined]
 **krKftc** | [**KrKftc**](KrKftc.md) |  | [optional] [default to undefined]
@@ -62,7 +61,6 @@ const instance: PutRippleFinancialInstrument = {
     tronWallet,
     solWallet,
     brPix,
-    brTed,
     caEft,
     idBifast,
     krKftc,

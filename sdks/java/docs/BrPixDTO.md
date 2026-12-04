@@ -2,7 +2,7 @@
 
 # BrPixDTO
 
-Rails: PIX  Rail Definitions:  PIX: - Availability: 24/7/365 - Limit: No limit - Settlement: Instant - Cut-off time: None - Banking holidays: Not applicable  Routing Evaluation Order: Not applicable 
+Rails: PIX  Rail Definitions:  PIX: - Availability: 24/7/365 - Limit: BRL 1,000,000 - Settlement: Instant - Cut-off time: None - Banking holidays: Not applicable  Routing Evaluation Order: Not applicable 
 
 ## Properties
 

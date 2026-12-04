@@ -19,7 +19,6 @@ Name | Type | Description | Notes
 **TronWallet** | Pointer to [**TronWallet**](TronWallet.md) |  | [optional] 
 **SolWallet** | Pointer to [**SolWallet**](SolWallet.md) |  | [optional] 
 **BrPix** | Pointer to [**BrPix**](BrPix.md) |  | [optional] 
-**BrTed** | Pointer to [**BrTed**](BrTed.md) |  | [optional] 
 **CaEft** | Pointer to [**CaEft**](CaEft.md) |  | [optional] 
 **IdBifast** | Pointer to [**IdBifast**](IdBifast.md) |  | [optional] 
 **KrKftc** | Pointer to [**KrKftc**](KrKftc.md) |  | [optional] 
@@ -430,31 +429,6 @@ SetBrPix sets BrPix field to given value.
 `func (o *PaymentRailObjects) HasBrPix() bool`
 
 HasBrPix returns a boolean if a field has been set.
-
-### GetBrTed
-
-`func (o *PaymentRailObjects) GetBrTed() BrTed`
-
-GetBrTed returns the BrTed field if non-nil, zero value otherwise.
-
-### GetBrTedOk
-
-`func (o *PaymentRailObjects) GetBrTedOk() (*BrTed, bool)`
-
-GetBrTedOk returns a tuple with the BrTed field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetBrTed
-
-`func (o *PaymentRailObjects) SetBrTed(v BrTed)`
-
-SetBrTed sets BrTed field to given value.
-
-### HasBrTed
-
-`func (o *PaymentRailObjects) HasBrTed() bool`
-
-HasBrTed returns a boolean if a field has been set.
 
 ### GetCaEft
 
