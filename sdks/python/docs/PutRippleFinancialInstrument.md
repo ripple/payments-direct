@@ -23,6 +23,7 @@ Name | Type | Description | Notes
 **sol_wallet** | [**SolWallet**](SolWallet.md) |  | [optional] 
 **br_pix** | [**BrPix**](BrPix.md) |  | [optional] 
 **ca_eft** | [**CaEft**](CaEft.md) |  | [optional] 
+**hk_bank_payout** | [**HkBankPayout**](HkBankPayout.md) |  | [optional] 
 **id_bifast** | [**IdBifast**](IdBifast.md) |  | [optional] 
 **kr_kftc** | [**KrKftc**](KrKftc.md) |  | [optional] 
 **in_neft** | [**InNeft**](InNeft.md) |  | [optional] 

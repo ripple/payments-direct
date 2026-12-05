@@ -20,6 +20,7 @@ Name | Type | Description | Notes
 **SolWallet** | Pointer to [**SolWallet**](SolWallet.md) |  | [optional] 
 **BrPix** | Pointer to [**BrPix**](BrPix.md) |  | [optional] 
 **CaEft** | Pointer to [**CaEft**](CaEft.md) |  | [optional] 
+**HkBankPayout** | Pointer to [**HkBankPayout**](HkBankPayout.md) |  | [optional] 
 **IdBifast** | Pointer to [**IdBifast**](IdBifast.md) |  | [optional] 
 **KrKftc** | Pointer to [**KrKftc**](KrKftc.md) |  | [optional] 
 **InNeft** | Pointer to [**InNeft**](InNeft.md) |  | [optional] 
@@ -454,6 +455,31 @@ SetCaEft sets CaEft field to given value.
 `func (o *PaymentRailObjects) HasCaEft() bool`
 
 HasCaEft returns a boolean if a field has been set.
+
+### GetHkBankPayout
+
+`func (o *PaymentRailObjects) GetHkBankPayout() HkBankPayout`
+
+GetHkBankPayout returns the HkBankPayout field if non-nil, zero value otherwise.
+
+### GetHkBankPayoutOk
+
+`func (o *PaymentRailObjects) GetHkBankPayoutOk() (*HkBankPayout, bool)`
+
+GetHkBankPayoutOk returns a tuple with the HkBankPayout field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetHkBankPayout
+
+`func (o *PaymentRailObjects) SetHkBankPayout(v HkBankPayout)`
+
+SetHkBankPayout sets HkBankPayout field to given value.
+
+### HasHkBankPayout
+
+`func (o *PaymentRailObjects) HasHkBankPayout() bool`
+
+HasHkBankPayout returns a boolean if a field has been set.
 
 ### GetIdBifast
 

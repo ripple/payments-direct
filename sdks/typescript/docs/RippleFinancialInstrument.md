@@ -22,6 +22,7 @@ Name | Type | Description | Notes
 **solWallet** | [**SolWallet**](SolWallet.md) |  | [optional] [default to undefined]
 **brPix** | [**BrPix**](BrPix.md) |  | [optional] [default to undefined]
 **caEft** | [**CaEft**](CaEft.md) |  | [optional] [default to undefined]
+**hkBankPayout** | [**HkBankPayout**](HkBankPayout.md) |  | [optional] [default to undefined]
 **idBifast** | [**IdBifast**](IdBifast.md) |  | [optional] [default to undefined]
 **krKftc** | [**KrKftc**](KrKftc.md) |  | [optional] [default to undefined]
 **inNeft** | [**InNeft**](InNeft.md) |  | [optional] [default to undefined]
@@ -63,6 +64,7 @@ const instance: RippleFinancialInstrument = {
     solWallet,
     brPix,
     caEft,
+    hkBankPayout,
     idBifast,
     krKftc,
     inNeft,
