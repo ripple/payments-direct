@@ -24,6 +24,7 @@ Request to create a new financial instrument for an identity.
 |**solWallet** | [**SolWalletDTO**](SolWalletDTO.md) |  |  [optional] |
 |**brPix** | [**BrPixDTO**](BrPixDTO.md) |  |  [optional] |
 |**caEft** | [**CaEftDTO**](CaEftDTO.md) |  |  [optional] |
+|**hkBankPayout** | [**HkBankPayoutDTO**](HkBankPayoutDTO.md) |  |  [optional] |
 |**idBifast** | [**IdBifastDTO**](IdBifastDTO.md) |  |  [optional] |
 |**krKftc** | [**KrKftcDTO**](KrKftcDTO.md) |  |  [optional] |
 |**inNeft** | [**InNeftDTO**](InNeftDTO.md) |  |  [optional] |

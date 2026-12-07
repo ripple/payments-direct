@@ -24,6 +24,7 @@ This object contains the details of the updated financial instrument.
 |**solWallet** | [**SolWalletDTO**](SolWalletDTO.md) |  |  [optional] |
 |**brPix** | [**BrPixDTO**](BrPixDTO.md) |  |  [optional] |
 |**caEft** | [**CaEftDTO**](CaEftDTO.md) |  |  [optional] |
+|**hkBankPayout** | [**HkBankPayoutDTO**](HkBankPayoutDTO.md) |  |  [optional] |
 |**idBifast** | [**IdBifastDTO**](IdBifastDTO.md) |  |  [optional] |
 |**krKftc** | [**KrKftcDTO**](KrKftcDTO.md) |  |  [optional] |
 |**inNeft** | [**InNeftDTO**](InNeftDTO.md) |  |  [optional] |
