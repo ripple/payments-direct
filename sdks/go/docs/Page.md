@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Size** | Pointer to **int32** | Size of the page | [optional] [default to 20]
-**LastPageToken** | Pointer to **string** | The unique reference ID of the last fetched item. To retrieve subsequent item(s) if any, specify this value as the value of the &#x60;Page.list&#x60; field in the  &#x60;POST /payments/filter&#x60; operation request body. | [optional] 
+**LastPageToken** | Pointer to **string** | A reference to the last item in a page of results. Omit it to get the first page. To get the next page, copy &#x60;page.lastPageToken&#x60; from the previous response into &#x60;page.lastPageToken&#x60; of the next request, keeping the same filter and sort. | [optional] 
 
 ## Methods
 

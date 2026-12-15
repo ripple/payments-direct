@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **UpdatedDttm** | Pointer to **time.Time** | Timestamp (UTC) when the ledger transaction was last updated. | [optional] 
 **AvailableBalanceBefore** | Pointer to **string** | Available ledger account balance (in the transaction currency) immediately before this transaction was applied, represented as a decimal string. | [optional] 
 **AvailableBalanceAfter** | Pointer to **string** | Available ledger account balance (in the transaction currency) immediately after this transaction was applied, represented as a decimal string. | [optional] 
+**FundingType** | Pointer to **NullableString** | Funding type the transaction belongs to. Present when the transactions were selected by funding type, either because &#x60;fundingType&#x60; was sent or because the customer is funded by both pre-funding and post-funding (credit); absent otherwise.  | [optional] 
 
 ## Methods
 
@@ -320,6 +321,41 @@ SetAvailableBalanceAfter sets AvailableBalanceAfter field to given value.
 
 HasAvailableBalanceAfter returns a boolean if a field has been set.
 
+### GetFundingType
+
+`func (o *GetStatementsTransactionsForCustomer200ResponseStatementTransactionsInner) GetFundingType() string`
+
+GetFundingType returns the FundingType field if non-nil, zero value otherwise.
+
+### GetFundingTypeOk
+
+`func (o *GetStatementsTransactionsForCustomer200ResponseStatementTransactionsInner) GetFundingTypeOk() (*string, bool)`
+
+GetFundingTypeOk returns a tuple with the FundingType field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFundingType
+
+`func (o *GetStatementsTransactionsForCustomer200ResponseStatementTransactionsInner) SetFundingType(v string)`
+
+SetFundingType sets FundingType field to given value.
+
+### HasFundingType
+
+`func (o *GetStatementsTransactionsForCustomer200ResponseStatementTransactionsInner) HasFundingType() bool`
+
+HasFundingType returns a boolean if a field has been set.
+
+### SetFundingTypeNil
+
+`func (o *GetStatementsTransactionsForCustomer200ResponseStatementTransactionsInner) SetFundingTypeNil(b bool)`
+
+ SetFundingTypeNil sets the value for FundingType to be an explicit nil
+
+### UnsetFundingType
+`func (o *GetStatementsTransactionsForCustomer200ResponseStatementTransactionsInner) UnsetFundingType()`
+
+UnsetFundingType ensures that no value is present for FundingType, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

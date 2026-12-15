@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**StreetAddress** | **[]string** | Allows the street address of the business to be held | 
+**StreetAddress** | Pointer to **[]string** | Allows the street address of the business to be held | [optional] 
 **Country** | **string** | Allows the country of the business to be held. Use Alpha-2 Code as defined in the [ISO CountryCode ISO 3166-1](https://www.iso.org/obp/ui/#search) list. | 
-**City** | **string** | City | 
+**City** | Pointer to **string** | City | [optional] 
 **StateOrProvince** | Pointer to **string** | State, province, or county of the business address, as defined by postal services. | [optional] 
 **PostalCode** | Pointer to **string** | Postal code for the business | [optional] 
 
@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 
 ### NewBusinessIdentityAddress
 
-`func NewBusinessIdentityAddress(streetAddress []string, country string, city string, ) *BusinessIdentityAddress`
+`func NewBusinessIdentityAddress(country string, ) *BusinessIdentityAddress`
 
 NewBusinessIdentityAddress instantiates a new BusinessIdentityAddress object
 This constructor will assign default values to properties that have it defined,
@@ -48,6 +48,11 @@ and a boolean to check if the value has been set.
 
 SetStreetAddress sets StreetAddress field to given value.
 
+### HasStreetAddress
+
+`func (o *BusinessIdentityAddress) HasStreetAddress() bool`
+
+HasStreetAddress returns a boolean if a field has been set.
 
 ### GetCountry
 
@@ -88,6 +93,11 @@ and a boolean to check if the value has been set.
 
 SetCity sets City field to given value.
 
+### HasCity
+
+`func (o *BusinessIdentityAddress) HasCity() bool`
+
+HasCity returns a boolean if a field has been set.
 
 ### GetStateOrProvince
 

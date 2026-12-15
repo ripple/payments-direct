@@ -1,6 +1,6 @@
 # SgMeps
 
-Rails: RTGS (Real-Time Gross Settlement via MEPS+)  Rail Definitions:  RTGS (MEPS+): - Availability: Business days and banking hours only - Limit: SGD 999,999,999.99 per transaction (minimum SGD 0.01) - Settlement: Real-time - Cut-off time: 16:30 SGT - Banking holidays: Singapore banking holidays apply  Routing Evaluation Order: Not applicable 
+Rails: RTGS (Real-Time Gross Settlement via MEPS+)  Rail Definitions:  RTGS (MEPS+): - Availability: Business days and banking hours only - Limit: SGD 999,999,999.99 per transaction (minimum SGD 0.01) - Settlement: Real-time - Cut-off time: 17:00 SGT - Banking holidays: Singapore banking holidays apply  Routing Evaluation Order: Not applicable 
 
 ## Properties
 

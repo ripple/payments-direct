@@ -28,7 +28,6 @@ Name | Type | Description | Notes
 **AuNpp** | Pointer to [**AuNpp**](AuNpp.md) |  | [optional] 
 **SgGiro** | Pointer to [**SgGiro**](SgGiro.md) |  | [optional] 
 **SgMeps** | Pointer to [**SgMeps**](SgMeps.md) |  | [optional] 
-**CnCfxps** | Pointer to [**CnCfxps**](CnCfxps.md) |  | [optional] 
 **CnBankPayout** | Pointer to [**CnBankPayout**](CnBankPayout.md) |  | [optional] 
 **ClTef** | Pointer to [**ClTef**](ClTef.md) |  | [optional] 
 **VnBankPayout** | Pointer to [**VnBankPayout**](VnBankPayout.md) |  | [optional] 
@@ -658,31 +657,6 @@ SetSgMeps sets SgMeps field to given value.
 `func (o *RippleFinancialInstrument) HasSgMeps() bool`
 
 HasSgMeps returns a boolean if a field has been set.
-
-### GetCnCfxps
-
-`func (o *RippleFinancialInstrument) GetCnCfxps() CnCfxps`
-
-GetCnCfxps returns the CnCfxps field if non-nil, zero value otherwise.
-
-### GetCnCfxpsOk
-
-`func (o *RippleFinancialInstrument) GetCnCfxpsOk() (*CnCfxps, bool)`
-
-GetCnCfxpsOk returns a tuple with the CnCfxps field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetCnCfxps
-
-`func (o *RippleFinancialInstrument) SetCnCfxps(v CnCfxps)`
-
-SetCnCfxps sets CnCfxps field to given value.
-
-### HasCnCfxps
-
-`func (o *RippleFinancialInstrument) HasCnCfxps() bool`
-
-HasCnCfxps returns a boolean if a field has been set.
 
 ### GetCnBankPayout
 
