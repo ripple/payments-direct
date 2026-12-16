@@ -32,7 +32,6 @@ This object contains the details of the updated financial instrument.
 |**auNpp** | [**AuNppDTO**](AuNppDTO.md) |  |  [optional] |
 |**sgGiro** | [**SgGiroDTO**](SgGiroDTO.md) |  |  [optional] |
 |**sgMeps** | [**SgMepsDTO**](SgMepsDTO.md) |  |  [optional] |
-|**cnCfxps** | [**CnCfxpsDTO**](CnCfxpsDTO.md) |  |  [optional] |
 |**cnBankPayout** | [**CnBankPayoutDTO**](CnBankPayoutDTO.md) |  |  [optional] |
 |**clTef** | [**ClTefDTO**](ClTefDTO.md) |  |  [optional] |
 |**vnBankPayout** | [**VnBankPayoutDTO**](VnBankPayoutDTO.md) |  |  [optional] |

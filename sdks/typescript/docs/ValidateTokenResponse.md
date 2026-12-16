@@ -7,7 +7,7 @@ The response object indicating a token\'s validity and the time remaining on it
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **message** | **string** |  | [optional] [default to undefined]
-**secondsToExpiry** | **number** | Remaining time in seconds before the tested token expires. | [optional] [default to undefined]
+**seconds_to_expiry** | **number** | Remaining time in seconds before the tested token expires. | [optional] [default to undefined]
 
 ## Example
 
@@ -16,7 +16,7 @@ import { ValidateTokenResponse } from '@ripple/payments-direct-client';
 
 const instance: ValidateTokenResponse = {
     message,
-    secondsToExpiry,
+    seconds_to_expiry,
 };
 ```
 

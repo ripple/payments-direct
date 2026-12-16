@@ -31,7 +31,6 @@ Name | Type | Description | Notes
 **auNpp** | [**AuNpp**](AuNpp.md) |  | [optional] [default to undefined]
 **sgGiro** | [**SgGiro**](SgGiro.md) |  | [optional] [default to undefined]
 **sgMeps** | [**SgMeps**](SgMeps.md) |  | [optional] [default to undefined]
-**cnCfxps** | [**CnCfxps**](CnCfxps.md) |  | [optional] [default to undefined]
 **cnBankPayout** | [**CnBankPayout**](CnBankPayout.md) |  | [optional] [default to undefined]
 **clTef** | [**ClTef**](ClTef.md) |  | [optional] [default to undefined]
 **vnBankPayout** | [**VnBankPayout**](VnBankPayout.md) |  | [optional] [default to undefined]
@@ -71,7 +70,6 @@ const instance: PutRippleFinancialInstrument = {
     auNpp,
     sgGiro,
     sgMeps,
-    cnCfxps,
     cnBankPayout,
     clTef,
     vnBankPayout,

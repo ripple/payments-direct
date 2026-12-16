@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **updatedDttm** | **string** | Timestamp (UTC) when the ledger transaction was last updated. | [optional] [default to undefined]
 **availableBalanceBefore** | **string** | Available ledger account balance (in the transaction currency) immediately before this transaction was applied, represented as a decimal string. | [optional] [default to undefined]
 **availableBalanceAfter** | **string** | Available ledger account balance (in the transaction currency) immediately after this transaction was applied, represented as a decimal string. | [optional] [default to undefined]
+**fundingType** | **string** | Funding type the transaction belongs to. Present when the transactions were selected by funding type, either because &#x60;fundingType&#x60; was sent or because the customer is funded by both pre-funding and post-funding (credit); absent otherwise.  | [optional] [default to undefined]
 
 ## Example
 
@@ -34,6 +35,7 @@ const instance: GetStatementsTransactionsForCustomer200ResponseStatementTransact
     updatedDttm,
     availableBalanceBefore,
     availableBalanceAfter,
+    fundingType,
 };
 ```
 

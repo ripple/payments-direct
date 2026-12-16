@@ -29,7 +29,6 @@ Name | Type | Description | Notes
 **au_npp** | [**AuNpp**](AuNpp.md) |  | [optional] 
 **sg_giro** | [**SgGiro**](SgGiro.md) |  | [optional] 
 **sg_meps** | [**SgMeps**](SgMeps.md) |  | [optional] 
-**cn_cfxps** | [**CnCfxps**](CnCfxps.md) |  | [optional] 
 **cn_bank_payout** | [**CnBankPayout**](CnBankPayout.md) |  | [optional] 
 **cl_tef** | [**ClTef**](ClTef.md) |  | [optional] 
 **vn_bank_payout** | [**VnBankPayout**](VnBankPayout.md) |  | [optional] 

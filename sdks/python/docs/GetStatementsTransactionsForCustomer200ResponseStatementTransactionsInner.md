@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **updated_dttm** | **datetime** | Timestamp (UTC) when the ledger transaction was last updated. | [optional] 
 **available_balance_before** | **str** | Available ledger account balance (in the transaction currency) immediately before this transaction was applied, represented as a decimal string. | [optional] 
 **available_balance_after** | **str** | Available ledger account balance (in the transaction currency) immediately after this transaction was applied, represented as a decimal string. | [optional] 
+**funding_type** | **str** | Funding type the transaction belongs to. Present when the transactions were selected by funding type, either because &#x60;fundingType&#x60; was sent or because the customer is funded by both pre-funding and post-funding (credit); absent otherwise.  | [optional] 
 
 ## Example
 
